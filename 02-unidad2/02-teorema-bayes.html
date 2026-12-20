@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; 02-teorema-bayes – Sistemas Predictivos — Edición Julia (Estudiante)</title>
+<title>7&nbsp; Teorema de Bayes – Sistemas Predictivos — Edición Julia (Estudiante)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -111,7 +111,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Buscar"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -125,7 +157,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos probabilísticos de predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/02-teorema-bayes.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos probabilísticos de predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/02-teorema-bayes.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -223,37 +255,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/01-formulacion-probabilista.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">01-formulacion-probabilista</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Formulación probabilista</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/02-teorema-bayes.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/03-redes-bayesianas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/04-inferencia-redes-bayesianas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">04-inferencia-redes-bayesianas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Inferencia en redes bayesianas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/05-cadenas-markov.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">05-cadenas-markov</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Cadenas de Markov</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-unidad2/06-modelos-ocultos-markov.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">06-modelos-ocultos-markov</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modelos ocultos de Markov</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,25 +299,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/01-modelos-aplicacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">01-modelos-aplicacion</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modelos de aplicación en sistemas predictivos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/02-lda-gmm-author-topic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">02-lda-gmm-author-topic</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">LDA, GMM y Author-Topic Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/03-herramientas-sistemas-predictivos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">03-herramientas-sistemas-predictivos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Herramientas de sistemas predictivos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-unidad3/04-caso-practico-integral.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">04-caso-practico-integral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Caso práctico integral</span></span></a>
   </div>
 </li>
       </ul>
@@ -293,7 +325,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../99-referencias/referencias.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">referencias</span></span></a>
+ <span class="menu-text">Referencias</span></a>
   </div>
 </li>
     </ul>
@@ -301,15 +333,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#qué-es-el-teorema-de-bayes" id="toc-qué-es-el-teorema-de-bayes" class="nav-link active" data-scroll-target="#qué-es-el-teorema-de-bayes"><span class="header-section-number">7.1</span> ¿Qué es el Teorema de Bayes?</a></li>
+  <li><a href="#ejemplo-clásico-diagnóstico-médico" id="toc-ejemplo-clásico-diagnóstico-médico" class="nav-link" data-scroll-target="#ejemplo-clásico-diagnóstico-médico"><span class="header-section-number">7.2</span> Ejemplo clásico: diagnóstico médico</a>
+  <ul class="collapse">
+  <li><a href="#interpretación-del-resultado" id="toc-interpretación-del-resultado" class="nav-link" data-scroll-target="#interpretación-del-resultado"><span class="header-section-number">7.2.1</span> Interpretación del resultado</a></li>
+  <li><a href="#visualización-del-teorema-de-bayes" id="toc-visualización-del-teorema-de-bayes" class="nav-link" data-scroll-target="#visualización-del-teorema-de-bayes"><span class="header-section-number">7.2.2</span> Visualización del Teorema de Bayes</a></li>
+  </ul></li>
+  <li><a href="#formulación-general-del-teorema-de-bayes" id="toc-formulación-general-del-teorema-de-bayes" class="nav-link" data-scroll-target="#formulación-general-del-teorema-de-bayes"><span class="header-section-number">7.3</span> Formulación general del Teorema de Bayes</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-con-código" id="toc-ejemplo-con-código" class="nav-link" data-scroll-target="#ejemplo-con-código"><span class="header-section-number">7.3.1</span> Ejemplo con código</a></li>
+  </ul></li>
+  <li><a href="#aplicaciones-del-teorema-de-bayes" id="toc-aplicaciones-del-teorema-de-bayes" class="nav-link" data-scroll-target="#aplicaciones-del-teorema-de-bayes"><span class="header-section-number">7.4</span> Aplicaciones del Teorema de Bayes</a>
+  <ul class="collapse">
+  <li><a href="#filtros-de-spam" id="toc-filtros-de-spam" class="nav-link" data-scroll-target="#filtros-de-spam"><span class="header-section-number">7.4.1</span> Filtros de spam</a></li>
+  <li><a href="#actualización-secuencial-de-creencias" id="toc-actualización-secuencial-de-creencias" class="nav-link" data-scroll-target="#actualización-secuencial-de-creencias"><span class="header-section-number">7.4.2</span> Actualización secuencial de creencias</a></li>
+  </ul></li>
+  <li><a href="#redes-bayesianas-introducción" id="toc-redes-bayesianas-introducción" class="nav-link" data-scroll-target="#redes-bayesianas-introducción"><span class="header-section-number">7.5</span> Redes bayesianas: introducción</a>
+  <ul class="collapse">
+  <li><a href="#componentes-de-una-red-bayesiana" id="toc-componentes-de-una-red-bayesiana" class="nav-link" data-scroll-target="#componentes-de-una-red-bayesiana"><span class="header-section-number">7.5.1</span> Componentes de una red bayesiana</a></li>
+  <li><a href="#ejemplo-red-bayesiana-simple" id="toc-ejemplo-red-bayesiana-simple" class="nav-link" data-scroll-target="#ejemplo-red-bayesiana-simple"><span class="header-section-number">7.5.2</span> Ejemplo: red bayesiana simple</a></li>
+  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación"><span class="header-section-number">7.5.3</span> Interpretación</a></li>
+  <li><a href="#ejemplo-con-código-1" id="toc-ejemplo-con-código-1" class="nav-link" data-scroll-target="#ejemplo-con-código-1"><span class="header-section-number">7.5.4</span> Ejemplo con código</a></li>
+  </ul></li>
+  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">7.6</span> Resumen</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">7.7</span> Ejercicios</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos probabilísticos de predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/02-teorema-bayes.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../02-unidad2/01-formulacion-probabilista.html">Unidad II. Métodos probabilísticos de predicción</a></li><li class="breadcrumb-item"><a href="../02-unidad2/02-teorema-bayes.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">02-teorema-bayes</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Teorema de Bayes</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar todo el código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Ocultar todo el código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver el código fuente</a></li></ul></div></div>
 </div>
 
 
@@ -326,23 +387,354 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled">
+<section id="qué-es-el-teorema-de-bayes" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="qué-es-el-teorema-de-bayes"><span class="header-section-number">7.1</span> ¿Qué es el Teorema de Bayes?</h2>
+<p>El <strong>Teorema de Bayes</strong> es una fórmula fundamental de la probabilidad que permite actualizar nuestras creencias sobre un evento a la luz de nueva evidencia. Es la base de la inferencia bayesiana y de muchos sistemas predictivos.</p>
+<p><span class="math display">\[P(A | B) = \frac{P(B | A) \cdot P(A)}{P(B)}\]</span></p>
+<p>Donde: - <span class="math inline">\(P(A | B)\)</span> es la <strong>probabilidad posterior</strong>: lo que creemos sobre <span class="math inline">\(A\)</span> después de observar <span class="math inline">\(B\)</span> - <span class="math inline">\(P(B | A)\)</span> es la <strong>verosimilitud</strong>: la probabilidad de observar <span class="math inline">\(B\)</span> si <span class="math inline">\(A\)</span> es cierto - <span class="math inline">\(P(A)\)</span> es la <strong>probabilidad previa</strong>: lo que creemos sobre <span class="math inline">\(A\)</span> antes de observar <span class="math inline">\(B\)</span> - <span class="math inline">\(P(B)\)</span> es la <strong>evidencia</strong>: la probabilidad de observar <span class="math inline">\(B\)</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Advertencia
+<span class="screen-reader-only">Nota</span>Intuición
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Capítulo en construcción.</p>
+<p>Piensa en el Teorema de Bayes como una “máquina de actualizar creencias”. Tienes una creencia inicial (prior), observas nueva evidencia (verosimilitud), y actualizas tu creencia (posterior). Es la forma matemática de aprender de la experiencia.</p>
 </div>
 </div>
+</section>
+<section id="ejemplo-clásico-diagnóstico-médico" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="ejemplo-clásico-diagnóstico-médico"><span class="header-section-number">7.2</span> Ejemplo clásico: diagnóstico médico</h2>
+<p>Supongamos que: - <span class="math inline">\(D\)</span>: el paciente tiene una enfermedad (prevalencia <span class="math inline">\(P(D) = 0.01\)</span>) - <span class="math inline">\(T\)</span>: la prueba da positivo (sensibilidad <span class="math inline">\(P(T | D) = 0.95\)</span>, especificidad <span class="math inline">\(P(T^c | D^c) = 0.90\)</span>)</p>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>p_D <span class="op">=</span> <span class="fl">0.01</span>           <span class="co"># prevalencia</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>p_T_dado_D <span class="op">=</span> <span class="fl">0.95</span>    <span class="co"># sensibilidad</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p_Tc_dado_Dc <span class="op">=</span> <span class="fl">0.90</span>  <span class="co"># especificidad</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad de falso positivo</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>p_T_dado_Dc <span class="op">=</span> <span class="fl">1</span> <span class="op">-</span> p_Tc_dado_Dc</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad de positivo (evidencia)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>p_T <span class="op">=</span> p_T_dado_D <span class="op">*</span> p_D <span class="op">+</span> p_T_dado_Dc <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p_D)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad posterior: P(D | T)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>p_D_dado_T <span class="op">=</span> (p_T_dado_D <span class="op">*</span> p_D) <span class="op">/</span> p_T</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(D) = "</span>, p_D)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T | D) = "</span>, p_T_dado_D)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T | D^c) = "</span>, p_T_dado_Dc)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T) = "</span>, p_T)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">P(D | T) = "</span>, p_D_dado_T)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-bayes-medico" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fig-height="4" data-fig-width="8" data-execution_count="1">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-medico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stdout">
+<pre><code>P(D) = 0.01
+P(T | D) = 0.95
+P(T | D^c) = 0.09999999999999998
+P(T) = 0.10849999999999997
+
+P(D | T) = 0.08755760368663597</code></pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-bayes-medico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.1
+</figcaption>
+</figure>
+</div>
+<section id="interpretación-del-resultado" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="interpretación-del-resultado"><span class="header-section-number">7.2.1</span> Interpretación del resultado</h3>
+<p>Aunque la prueba tiene una sensibilidad del 95%, la probabilidad de tener la enfermedad dado un resultado positivo es solo <strong>8.76%</strong>. Esto se debe a que la enfermedad es muy rara (1% de prevalencia), y los falsos positivos (10% de los sanos) son más numerosos que los verdaderos positivos.</p>
+</section>
+<section id="visualización-del-teorema-de-bayes" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="visualización-del-teorema-de-bayes"><span class="header-section-number">7.2.2</span> Visualización del Teorema de Bayes</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="02-teorema-bayes_files/mediabag/arbol-bayes.0ff01a6f.svg" class="img-fluid figure-img"></p>
+<figcaption>Árbol de probabilidad para el diagnóstico médico</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="formulación-general-del-teorema-de-bayes" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="formulación-general-del-teorema-de-bayes"><span class="header-section-number">7.3</span> Formulación general del Teorema de Bayes</h2>
+<p>Para un conjunto de hipótesis mutuamente excluyentes <span class="math inline">\(H_1, H_2, \dots, H_n\)</span> que cubren todo el espacio muestral:</p>
+<p><span class="math display">\[P(H_i | E) = \frac{P(E | H_i) \cdot P(H_i)}{\sum_{j=1}^n P(E | H_j) \cdot P(H_j)}\]</span></p>
+<p>Donde <span class="math inline">\(E\)</span> es la evidencia observada.</p>
+<section id="ejemplo-con-código" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="ejemplo-con-código"><span class="header-section-number">7.3.1</span> Ejemplo con código</h3>
+<div id="cell-fig-bayes-general" class="cell" data-fig-width="8" data-fig-height="4" data-execution_count="1">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Plots</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tres hipótesis: H1, H2, H3 con priors</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>priors <span class="op">=</span> [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Verosimilitudes: P(E | H_i)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>verosimilitudes <span class="op">=</span> [<span class="fl">0.8</span>, <span class="fl">0.4</span>, <span class="fl">0.1</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Evidencia total</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>evidencia <span class="op">=</span> <span class="fu">sum</span>(priors <span class="op">.*</span> verosimilitudes)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Posteriores</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>posteriores <span class="op">=</span> (priors <span class="op">.*</span> verosimilitudes) <span class="op">./</span> evidencia</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Priors:        "</span>, priors)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Verosimilitudes:"</span>, verosimilitudes)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Evidencia:     "</span>, evidencia)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Posteriores:   "</span>, posteriores)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>p1 <span class="op">=</span> <span class="fu">bar</span>([<span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>], priors, title <span class="op">=</span> <span class="st">"Priors"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>         ylabel <span class="op">=</span> <span class="st">"Probabilidad"</span>, color <span class="op">=</span> <span class="op">:</span>steelblue, legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>p2 <span class="op">=</span> <span class="fu">bar</span>([<span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>], posteriores, title <span class="op">=</span> <span class="st">"Posteriores"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>         ylabel <span class="op">=</span> <span class="st">"Probabilidad"</span>, color <span class="op">=</span> <span class="op">:</span>coral, legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p1, p2, layout <span class="op">=</span> (<span class="fl">1</span>, <span class="fl">2</span>), size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">400</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Priors:        [0.2, 0.5, 0.3]
+Verosimilitudes:[0.8, 0.4, 0.1]
+Evidencia:     0.39
+Posteriores:   [0.4102564102564103, 0.5128205128205129, 0.07692307692307691]</code></pre>
+</div>
+<div id="fig-bayes-general" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-general-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="data:image/png;base64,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" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-general-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.2: Teorema de Bayes con múltiples hipótesis
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="aplicaciones-del-teorema-de-bayes" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="aplicaciones-del-teorema-de-bayes"><span class="header-section-number">7.4</span> Aplicaciones del Teorema de Bayes</h2>
+<section id="filtros-de-spam" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="filtros-de-spam"><span class="header-section-number">7.4.1</span> Filtros de spam</h3>
+<p>Un filtro de spam utiliza el Teorema de Bayes para calcular la probabilidad de que un correo sea spam dado que contiene ciertas palabras.</p>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># P(spam) = 0.3</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># P("gratis" | spam) = 0.8</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># P("gratis" | no spam) = 0.1</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>p_spam <span class="op">=</span> <span class="fl">0.3</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>p_gratis_dado_spam <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>p_gratis_dado_no_spam <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Evidencia</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>p_gratis <span class="op">=</span> p_gratis_dado_spam <span class="op">*</span> p_spam <span class="op">+</span> p_gratis_dado_no_spam <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p_spam)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Posterior</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>p_spam_dado_gratis <span class="op">=</span> (p_gratis_dado_spam <span class="op">*</span> p_spam) <span class="op">/</span> p_gratis</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(spam) = "</span>, p_spam)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis | spam) = "</span>, p_gratis_dado_spam)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis | no spam) = "</span>, p_gratis_dado_no_spam)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis) = "</span>, p_gratis)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">P(spam | gratis) = "</span>, p_spam_dado_gratis)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-spam" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fig-height="4" data-fig-width="8" data-execution_count="1">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stdout">
+<pre><code>P(spam) = 0.3
+P(gratis | spam) = 0.8
+P(gratis | no spam) = 0.1
+P(gratis) = 0.31
+
+P(spam | gratis) = 0.7741935483870968</code></pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-spam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.3
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="actualización-secuencial-de-creencias" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="actualización-secuencial-de-creencias"><span class="header-section-number">7.4.2</span> Actualización secuencial de creencias</h3>
+<p>El Teorema de Bayes se puede aplicar de forma secuencial: cada nueva evidencia actualiza la creencia anterior.</p>
+<div id="cell-fig-secuencial" class="cell" data-fig-width="8" data-fig-height="4" data-execution_count="1">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Plots</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Creencia inicial</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Secuencia de evidencias</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>evidencias <span class="op">=</span> [<span class="fl">0.8</span>, <span class="fl">0.7</span>, <span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="fl">0.85</span>]</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Actualización secuencial</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>posteriores <span class="op">=</span> <span class="dt">Float64</span>[]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="cn">e</span> <span class="kw">in</span> evidencias</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p <span class="op">=</span> (<span class="cn">e</span> <span class="op">*</span> p) <span class="op">/</span> (<span class="cn">e</span> <span class="op">*</span> p <span class="op">+</span> (<span class="fl">1</span> <span class="op">-</span> <span class="cn">e</span>) <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(posteriores, p)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fl">1</span><span class="op">:</span><span class="fu">length</span>(evidencias), posteriores, marker <span class="op">=</span> <span class="op">:</span>circle, color <span class="op">=</span> <span class="op">:</span>steelblue,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>     title <span class="op">=</span> <span class="st">"Actualización secuencial de creencias"</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>     xlabel <span class="op">=</span> <span class="st">"Evidencia"</span>, ylabel <span class="op">=</span> <span class="st">"Probabilidad posterior"</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>     ylims <span class="op">=</span> (<span class="fl">0</span>, <span class="fl">1</span>), legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">hline!</span>([<span class="fl">0.5</span>], color <span class="op">=</span> <span class="op">:</span>red, ls <span class="op">=</span> <span class="op">:</span>dash)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-secuencial" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-secuencial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="data:image/png;base64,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" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-secuencial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.4: Actualización secuencial de creencias con Teorema de Bayes
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="redes-bayesianas-introducción" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="redes-bayesianas-introducción"><span class="header-section-number">7.5</span> Redes bayesianas: introducción</h2>
+<p>Una <strong>red bayesiana</strong> es un grafo dirigido acíclico (DAG) que representa las dependencias condicionales entre un conjunto de variables. Cada nodo es una variable, y cada arco representa una dependencia probabilística.</p>
+<section id="componentes-de-una-red-bayesiana" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="componentes-de-una-red-bayesiana"><span class="header-section-number">7.5.1</span> Componentes de una red bayesiana</h3>
+<ol type="1">
+<li><strong>Nodos</strong>: variables aleatorias</li>
+<li><strong>Arcos dirigidos</strong>: dependencias condicionales</li>
+<li><strong>Tablas de probabilidad condicional (CPT)</strong>: para cada nodo, la probabilidad de sus valores dado el valor de sus padres</li>
+</ol>
+</section>
+<section id="ejemplo-red-bayesiana-simple" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="ejemplo-red-bayesiana-simple"><span class="header-section-number">7.5.2</span> Ejemplo: red bayesiana simple</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="02-teorema-bayes_files/mediabag/red-bayesiana-simple.03b5315a.svg" class="img-fluid figure-img"></p>
+<figcaption>Red bayesiana simple: lluvia, aspersor y pasto mojado</figcaption>
+</figure>
+</div>
+</section>
+<section id="interpretación" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="interpretación"><span class="header-section-number">7.5.3</span> Interpretación</h3>
+<ul>
+<li><strong>Lluvia</strong> y <strong>Aspersor</strong> son variables independientes (no hay arco entre ellas)</li>
+<li><strong>Pasto mojado</strong> depende de ambas: <span class="math inline">\(P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})\)</span></li>
+</ul>
+</section>
+<section id="ejemplo-con-código-1" class="level3" data-number="7.5.4">
+<h3 data-number="7.5.4" class="anchored" data-anchor-id="ejemplo-con-código-1"><span class="header-section-number">7.5.4</span> Ejemplo con código</h3>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">42</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>p_lluvia <span class="op">=</span> <span class="fl">0.2</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>p_aspersor <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># P(pasto mojado | lluvia, aspersor)</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">p_mojado</span>(lluvia, aspersor)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> lluvia <span class="op">&amp;&amp;</span> aspersor</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.99</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elseif</span> lluvia <span class="op">&amp;&amp;</span> !aspersor</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.8</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elseif</span> !lluvia <span class="op">&amp;&amp;</span> aspersor</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.9</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.01</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">10000</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>lluvia <span class="op">=</span> <span class="fu">rand</span>(n) <span class="op">.&lt;</span> p_lluvia</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>aspersor <span class="op">=</span> <span class="fu">rand</span>(n) <span class="op">.&lt;</span> p_aspersor</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>pasto <span class="op">=</span> [<span class="fu">rand</span>() <span class="op">&lt;</span> <span class="fu">p_mojado</span>(lluvia[i], aspersor[i]) for i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n]</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado) = "</span>, <span class="fu">mean</span>(pasto))</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | lluvia) = "</span>, <span class="fu">mean</span>(pasto[lluvia]))</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | aspersor) = "</span>, <span class="fu">mean</span>(pasto[aspersor]))</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | lluvia y aspersor) = "</span>, <span class="fu">mean</span>(pasto[lluvia <span class="op">.&amp;</span> aspersor]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-red-bayesiana" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fig-height="4" data-fig-width="8" data-execution_count="1">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-red-bayesiana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stdout">
+<pre><code>P(pasto mojado) = 0.2487
+P(pasto mojado | lluvia) = 0.8163662932294203
+P(pasto mojado | aspersor) = 0.9209257473481196
+P(pasto mojado | lluvia y aspersor) = 0.9952380952380953</code></pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-red-bayesiana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.5
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="resumen" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="resumen"><span class="header-section-number">7.6</span> Resumen</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concepto</th>
+<th>Fórmula / Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Teorema de Bayes</td>
+<td><span class="math inline">\(P(A | B) = \frac{P(B | A) \cdot P(A)}{P(B)}\)</span></td>
+</tr>
+<tr class="even">
+<td>Probabilidad posterior</td>
+<td><span class="math inline">\(P(A | B)\)</span>: lo que creemos después de observar <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td>Verosimilitud</td>
+<td><span class="math inline">\(P(B | A)\)</span>: probabilidad de observar <span class="math inline">\(B\)</span> si <span class="math inline">\(A\)</span> es cierto</td>
+</tr>
+<tr class="even">
+<td>Prior</td>
+<td><span class="math inline">\(P(A)\)</span>: lo que creemos antes de observar <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td>Evidencia</td>
+<td><span class="math inline">\(P(B)\)</span>: probabilidad de observar <span class="math inline">\(B\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ejercicios" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">7.7</span> Ejercicios</h2>
+<ol type="1">
+<li>Un test de diagnóstico tiene una sensibilidad del 99% y una especificidad del 95%. Si la prevalencia de la enfermedad es del 0.1%, calcula <span class="math inline">\(P(D | T)\)</span> cuando el test da positivo.</li>
+<li>Un filtro de spam tiene las siguientes probabilidades: <span class="math inline">\(P(\text{spam}) = 0.4\)</span>, <span class="math inline">\(P(\text{"oferta"} | \text{spam}) = 0.7\)</span>, <span class="math inline">\(P(\text{"oferta"} | \text{no spam}) = 0.05\)</span>. Calcula <span class="math inline">\(P(\text{spam} | \text{"oferta"})\)</span>.</li>
+<li>Aplica el Teorema de Bayes de forma secuencial: comienza con <span class="math inline">\(P(H) = 0.5\)</span> y actualiza con tres evidencias con verosimilitudes 0.8, 0.6 y 0.9. ¿Cómo cambia la probabilidad posterior?</li>
+<li>Explica con tus palabras la diferencia entre prior, verosimilitud y posterior. Da un ejemplo de cada uno en el contexto de un sistema predictivo.</li>
+</ol>
 
 
 <!-- -->
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -874,21 +1266,321 @@ Advertencia
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../02-unidad2/01-formulacion-probabilista.html" class="pagination-link" aria-label="01-formulacion-probabilista">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">01-formulacion-probabilista</span></span>
+      <a href="../02-unidad2/01-formulacion-probabilista.html" class="pagination-link" aria-label="Formulación probabilista">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Formulación probabilista</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../02-unidad2/03-redes-bayesianas.html" class="pagination-link" aria-label="03-redes-bayesianas">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">03-redes-bayesianas</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../02-unidad2/03-redes-bayesianas.html" class="pagination-link" aria-label="Redes bayesianas">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Redes bayesianas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 02-teorema-bayes</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Capítulo en construcción.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Teorema de Bayes</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## ¿Qué es el Teorema de Bayes?</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>El **Teorema de Bayes** es una fórmula fundamental de la probabilidad que permite actualizar nuestras creencias sobre un evento a la luz de nueva evidencia. Es la base de la inferencia bayesiana y de muchos sistemas predictivos.</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>$$P(A | B) = \frac{P(B | A) \cdot P(A)}{P(B)}$$</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>Donde:</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$P(A | B)$ es la **probabilidad posterior**: lo que creemos sobre $A$ después de observar $B$</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$P(B | A)$ es la **verosimilitud**: la probabilidad de observar $B$ si $A$ es cierto</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$P(A)$ es la **probabilidad previa**: lo que creemos sobre $A$ antes de observar $B$</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$P(B)$ es la **evidencia**: la probabilidad de observar $B$</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intuición</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>Piensa en el Teorema de Bayes como una "máquina de actualizar creencias". Tienes una creencia inicial (prior), observas nueva evidencia (verosimilitud), y actualizas tu creencia (posterior). Es la forma matemática de aprender de la experiencia.</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ejemplo clásico: diagnóstico médico</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>Supongamos que:</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$D$: el paciente tiene una enfermedad (prevalencia $P(D) = 0.01$)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$T$: la prueba da positivo (sensibilidad $P(T | D) = 0.95$, especificidad $P(T^c | D^c) = 0.90$)</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{julia}</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bayes-medico</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Teorema de Bayes: diagnóstico médico"</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>p_D <span class="op">=</span> <span class="fl">0.01</span>           <span class="co"># prevalencia</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>p_T_dado_D <span class="op">=</span> <span class="fl">0.95</span>    <span class="co"># sensibilidad</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>p_Tc_dado_Dc <span class="op">=</span> <span class="fl">0.90</span>  <span class="co"># especificidad</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad de falso positivo</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>p_T_dado_Dc <span class="op">=</span> <span class="fl">1</span> <span class="op">-</span> p_Tc_dado_Dc</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad de positivo (evidencia)</span></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>p_T <span class="op">=</span> p_T_dado_D <span class="op">*</span> p_D <span class="op">+</span> p_T_dado_Dc <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p_D)</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad posterior: P(D | T)</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>p_D_dado_T <span class="op">=</span> (p_T_dado_D <span class="op">*</span> p_D) <span class="op">/</span> p_T</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(D) = "</span>, p_D)</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T | D) = "</span>, p_T_dado_D)</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T | D^c) = "</span>, p_T_dado_Dc)</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(T) = "</span>, p_T)</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">P(D | T) = "</span>, p_D_dado_T)</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpretación del resultado</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>Aunque la prueba tiene una sensibilidad del 95%, la probabilidad de tener la enfermedad dado un resultado positivo es solo **8.76%**. Esto se debe a que la enfermedad es muy rara (1% de prevalencia), y los falsos positivos (10% de los sanos) son más numerosos que los verdaderos positivos.</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="fu">### Visualización del Teorema de Bayes</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: arbol-bayes</span></span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Árbol de probabilidad para el diagnóstico médico</span></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=1.2cm,</span></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.5cm, minimum height=0.8cm, align=center},</span></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (root) {Paciente};</span></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below left=of root] (D) {Enfermo\\$P(D)=0.01$};</span></span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=of root] (Dc) {Sano\\$P(D^c)=0.99$};</span></span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below left=0.5cm and 0.2cm of D] (TD) {Positivo\\$P(T|D)=0.95$};</span></span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=0.2cm and 0.2cm of D] (TcD) {Negativo\\$P(T^c|D)=0.05$};</span></span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below left=2.5cm and 0.2cm of Dc] (TDc) {Positivo\\$P(T|D^c)=0.10$};</span></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=0.5cm and 0.2cm of Dc] (TcDc) {Negativo\\$P(T^c|D^c)=0.90$};</span></span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (root) -- (D);</span></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (root) -- (Dc);</span></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (D) -- (TD);</span></span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (D) -- (TcD);</span></span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (Dc) -- (TDc);</span></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (Dc) -- (TcDc);</span></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Formulación general del Teorema de Bayes</span></span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>Para un conjunto de hipótesis mutuamente excluyentes $H_1, H_2, \dots, H_n$ que cubren todo el espacio muestral:</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>$$P(H_i | E) = \frac{P(E | H_i) \cdot P(H_i)}{\sum_{j=1}^n P(E | H_j) \cdot P(H_j)}$$</span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>Donde $E$ es la evidencia observada.</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo con código</span></span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{julia}</span></span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bayes-general</span></span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Teorema de Bayes con múltiples hipótesis"</span></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Plots</span></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a><span class="co"># Tres hipótesis: H1, H2, H3 con priors</span></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>priors <span class="op">=</span> [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>]</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a><span class="co"># Verosimilitudes: P(E | H_i)</span></span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>verosimilitudes <span class="op">=</span> [<span class="fl">0.8</span>, <span class="fl">0.4</span>, <span class="fl">0.1</span>]</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a><span class="co"># Evidencia total</span></span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a>evidencia <span class="op">=</span> <span class="fu">sum</span>(priors <span class="op">.*</span> verosimilitudes)</span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a><span class="co"># Posteriores</span></span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>posteriores <span class="op">=</span> (priors <span class="op">.*</span> verosimilitudes) <span class="op">./</span> evidencia</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Priors:        "</span>, priors)</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Verosimilitudes:"</span>, verosimilitudes)</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Evidencia:     "</span>, evidencia)</span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Posteriores:   "</span>, posteriores)</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización</span></span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>p1 <span class="op">=</span> <span class="fu">bar</span>([<span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>], priors, title <span class="op">=</span> <span class="st">"Priors"</span>,</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a>         ylabel <span class="op">=</span> <span class="st">"Probabilidad"</span>, color <span class="op">=</span> <span class="op">:</span>steelblue, legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a>p2 <span class="op">=</span> <span class="fu">bar</span>([<span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>], posteriores, title <span class="op">=</span> <span class="st">"Posteriores"</span>,</span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a>         ylabel <span class="op">=</span> <span class="st">"Probabilidad"</span>, color <span class="op">=</span> <span class="op">:</span>coral, legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p1, p2, layout <span class="op">=</span> (<span class="fl">1</span>, <span class="fl">2</span>), size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">400</span>))</span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Aplicaciones del Teorema de Bayes</span></span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a><span class="fu">### Filtros de spam</span></span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>Un filtro de spam utiliza el Teorema de Bayes para calcular la probabilidad de que un correo sea spam dado que contiene ciertas palabras.</span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a><span class="in">```{julia}</span></span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-spam</span></span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Filtro de spam con Teorema de Bayes"</span></span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a><span class="co"># P(spam) = 0.3</span></span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a><span class="co"># P("gratis" | spam) = 0.8</span></span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="co"># P("gratis" | no spam) = 0.1</span></span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a>p_spam <span class="op">=</span> <span class="fl">0.3</span></span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>p_gratis_dado_spam <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a>p_gratis_dado_no_spam <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a><span class="co"># Evidencia</span></span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>p_gratis <span class="op">=</span> p_gratis_dado_spam <span class="op">*</span> p_spam <span class="op">+</span> p_gratis_dado_no_spam <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p_spam)</span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a><span class="co"># Posterior</span></span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a>p_spam_dado_gratis <span class="op">=</span> (p_gratis_dado_spam <span class="op">*</span> p_spam) <span class="op">/</span> p_gratis</span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(spam) = "</span>, p_spam)</span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis | spam) = "</span>, p_gratis_dado_spam)</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis | no spam) = "</span>, p_gratis_dado_no_spam)</span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(gratis) = "</span>, p_gratis)</span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">P(spam | gratis) = "</span>, p_spam_dado_gratis)</span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="fu">### Actualización secuencial de creencias</span></span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>El Teorema de Bayes se puede aplicar de forma secuencial: cada nueva evidencia actualiza la creencia anterior.</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a><span class="in">```{julia}</span></span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-secuencial</span></span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Actualización secuencial de creencias con Teorema de Bayes"</span></span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Plots</span></span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a><span class="co"># Creencia inicial</span></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a><span class="co"># Secuencia de evidencias</span></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>evidencias <span class="op">=</span> [<span class="fl">0.8</span>, <span class="fl">0.7</span>, <span class="fl">0.9</span>, <span class="fl">0.6</span>, <span class="fl">0.85</span>]</span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a><span class="co"># Actualización secuencial</span></span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a>posteriores <span class="op">=</span> <span class="dt">Float64</span>[]</span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="cn">e</span> <span class="kw">in</span> evidencias</span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p <span class="op">=</span> (<span class="cn">e</span> <span class="op">*</span> p) <span class="op">/</span> (<span class="cn">e</span> <span class="op">*</span> p <span class="op">+</span> (<span class="fl">1</span> <span class="op">-</span> <span class="cn">e</span>) <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> p))</span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(posteriores, p)</span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fl">1</span><span class="op">:</span><span class="fu">length</span>(evidencias), posteriores, marker <span class="op">=</span> <span class="op">:</span>circle, color <span class="op">=</span> <span class="op">:</span>steelblue,</span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>     title <span class="op">=</span> <span class="st">"Actualización secuencial de creencias"</span>,</span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a>     xlabel <span class="op">=</span> <span class="st">"Evidencia"</span>, ylabel <span class="op">=</span> <span class="st">"Probabilidad posterior"</span>,</span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a>     ylims <span class="op">=</span> (<span class="fl">0</span>, <span class="fl">1</span>), legend <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a><span class="fu">hline!</span>([<span class="fl">0.5</span>], color <span class="op">=</span> <span class="op">:</span>red, ls <span class="op">=</span> <span class="op">:</span>dash)</span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a><span class="fu">## Redes bayesianas: introducción</span></span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>Una **red bayesiana** es un grafo dirigido acíclico (DAG) que representa las dependencias condicionales entre un conjunto de variables. Cada nodo es una variable, y cada arco representa una dependencia probabilística.</span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a><span class="fu">### Componentes de una red bayesiana</span></span>
+<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Nodos**: variables aleatorias</span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Arcos dirigidos**: dependencias condicionales</span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Tablas de probabilidad condicional (CPT)**: para cada nodo, la probabilidad de sus valores dado el valor de sus padres</span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo: red bayesiana simple</span></span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a><span class="in">```{.tikz}</span></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a><span class="in">%%| filename: red-bayesiana-simple</span></span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a><span class="in">%%| caption: Red bayesiana simple: lluvia, aspersor y pasto mojado</span></span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a><span class="in">\usetikzlibrary{positioning}</span></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a><span class="in">\begin{tikzpicture}[</span></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a><span class="in">  node distance=2cm,</span></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a><span class="in">  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=1cm, align=center},</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a><span class="in">  arrow/.style={-&gt;, thick}</span></span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a><span class="in">]</span></span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box] (lluvia) {Lluvia};</span></span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, right=of lluvia] (aspersor) {Aspersor};</span></span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a><span class="in">  \node[box, below right=1.5cm and 0.5cm of lluvia] (pasto) {Pasto\\mojado};</span></span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (lluvia) -- (pasto);</span></span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a><span class="in">  \draw[arrow] (aspersor) -- (pasto);</span></span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a><span class="in">\end{tikzpicture}</span></span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpretación</span></span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lluvia** y **Aspersor** son variables independientes (no hay arco entre ellas)</span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pasto mojado** depende de ambas: $P(\text{Pasto mojado} | \text{Lluvia}, \text{Aspersor})$</span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejemplo con código</span></span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a><span class="in">```{julia}</span></span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-red-bayesiana</span></span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Red bayesiana: probabilidad de pasto mojado"</span></span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span></span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">42</span>)</span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidades</span></span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a>p_lluvia <span class="op">=</span> <span class="fl">0.2</span></span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>p_aspersor <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a><span class="co"># P(pasto mojado | lluvia, aspersor)</span></span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">p_mojado</span>(lluvia, aspersor)</span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> lluvia <span class="op">&amp;&amp;</span> aspersor</span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.99</span></span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elseif</span> lluvia <span class="op">&amp;&amp;</span> !aspersor</span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.8</span></span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elseif</span> !lluvia <span class="op">&amp;&amp;</span> aspersor</span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.9</span></span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.01</span></span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulación</span></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">10000</span></span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>lluvia <span class="op">=</span> <span class="fu">rand</span>(n) <span class="op">.&lt;</span> p_lluvia</span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a>aspersor <span class="op">=</span> <span class="fu">rand</span>(n) <span class="op">.&lt;</span> p_aspersor</span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a>pasto <span class="op">=</span> [<span class="fu">rand</span>() <span class="op">&lt;</span> <span class="fu">p_mojado</span>(lluvia[i], aspersor[i]) for i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n]</span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado) = "</span>, <span class="fu">mean</span>(pasto))</span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | lluvia) = "</span>, <span class="fu">mean</span>(pasto[lluvia]))</span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | aspersor) = "</span>, <span class="fu">mean</span>(pasto[aspersor]))</span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"P(pasto mojado | lluvia y aspersor) = "</span>, <span class="fu">mean</span>(pasto[lluvia <span class="op">.&amp;</span> aspersor]))</span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a><span class="fu">## Resumen</span></span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Concepto <span class="pp">|</span> Fórmula / Definición <span class="pp">|</span></span>
+<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb10-287"><a href="#cb10-287" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Teorema de Bayes <span class="pp">|</span> $P(A <span class="pp">|</span> B) = \frac{P(B <span class="pp">|</span> A) \cdot P(A)}{P(B)}$ <span class="pp">|</span></span>
+<span id="cb10-288"><a href="#cb10-288" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Probabilidad posterior <span class="pp">|</span> $P(A <span class="pp">|</span> B)$: lo que creemos después de observar $B$ <span class="pp">|</span></span>
+<span id="cb10-289"><a href="#cb10-289" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Verosimilitud <span class="pp">|</span> $P(B <span class="pp">|</span> A)$: probabilidad de observar $B$ si $A$ es cierto <span class="pp">|</span></span>
+<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Prior <span class="pp">|</span> $P(A)$: lo que creemos antes de observar $B$ <span class="pp">|</span></span>
+<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Evidencia <span class="pp">|</span> $P(B)$: probabilidad de observar $B$ <span class="pp">|</span></span>
+<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-293"><a href="#cb10-293" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ejercicios</span></span>
+<span id="cb10-294"><a href="#cb10-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-profile="estudiante"}</span>
+<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Un test de diagnóstico tiene una sensibilidad del 99% y una especificidad del 95%. Si la prevalencia de la enfermedad es del 0.1%, calcula $P(D | T)$ cuando el test da positivo.</span>
+<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Un filtro de spam tiene las siguientes probabilidades: $P(\text{spam}) = 0.4$, $P(\text{"oferta"} | \text{spam}) = 0.7$, $P(\text{"oferta"} | \text{no spam}) = 0.05$. Calcula $P(\text{spam} | \text{"oferta"})$.</span>
+<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Aplica el Teorema de Bayes de forma secuencial: comienza con $P(H) = 0.5$ y actualiza con tres evidencias con verosimilitudes 0.8, 0.6 y 0.9. ¿Cómo cambia la probabilidad posterior?</span>
+<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explica con tus palabras la diferencia entre prior, verosimilitud y posterior. Da un ejemplo de cada uno en el contexto de un sistema predictivo.</span>
+<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-profile="docente"}</span>
+<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>**Soluciones:**</span>
+<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>$P(D | T) = \frac{0.99 \times 0.001}{0.99 \times 0.001 + 0.05 \times 0.999} \approx 0.0194$. Aunque la sensibilidad es alta, la baja prevalencia hace que la probabilidad posterior sea baja.</span>
+<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>$P(\text{spam} | \text{"oferta"}) = \frac{0.7 \times 0.4}{0.7 \times 0.4 + 0.05 \times 0.6} \approx 0.903$.</span>
+<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>La probabilidad posterior se actualiza secuencialmente: después de la primera evidencia es $\approx 0.8$, después de la segunda $\approx 0.857$, después de la tercera $\approx 0.982$. Cada evidencia positiva aumenta la confianza.</span>
+<span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>El prior es lo que creemos antes de observar datos; la verosimilitud es la probabilidad de observar los datos dado que la hipótesis es cierta; el posterior es lo que creemos después de observar los datos. Ejemplo: en un filtro de spam, el prior es la proporción de spam en el correo; la verosimilitud es la probabilidad de que un correo spam contenga ciertas palabras; el posterior es la probabilidad de que un correo sea spam dado que contiene esas palabras.</span>
+<span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-313"><a href="#cb10-313" aria-hidden="true" tabindex="-1"></a>**Nota pedagógica**: El ejercicio 1 es contraintuitivo: incluso con una sensibilidad del 99%, si la prevalencia es del 0.1%, la probabilidad posterior es solo 1.94%. Enfatizar que esto se debe a la baja prevalencia y que es un ejemplo clásico de la "falacia de la tasa base".</span>
+<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
