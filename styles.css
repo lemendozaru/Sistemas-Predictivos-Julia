@@ -1,0 +1,6 @@
+/* styles.css */
+.cell-output-display img,
+.cell-output-display svg {
+  max-width: 100%;
+  height: auto;
+}
