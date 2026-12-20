@@ -1,5 +1,393 @@
-# 04-caso-practico-integral
+# Caso práctico integral
 
-::: {.callout-warning}
-Capítulo en construcción.
+## Introducción
+
+Este capítulo integra todos los conceptos del libro en un caso práctico completo. Se aborda un problema de predicción de abandono de clientes (churn) en una empresa de telecomunicaciones, aplicando las cinco fases del proceso de análisis predictivo, los métodos probabilísticos y los modelos de aplicación.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en este caso práctico como un "ensayo general" de todo lo aprendido. Vas a recorrer el proceso completo: desde definir el problema hasta desplegar el modelo, pasando por la recolección de datos, el análisis, el modelado y la evaluación. Es la oportunidad de integrar los conceptos de las tres unidades.
+:::
+
+## Fase 1: Definir el proyecto
+
+### Contexto del problema
+
+Una empresa de telecomunicaciones quiere predecir qué clientes abandonarán el servicio en los próximos 3 meses. El objetivo es identificar a los clientes en riesgo para tomar acciones de retención.
+
+### Variable objetivo y métricas
+
+- **Variable objetivo**: abandono del cliente (sí/no)
+- **Variables predictoras**: uso del servicio, facturación, tiempo como cliente, quejas, etc.
+- **Métrica de evaluación**: precisión, recall, F1-score, AUC-ROC
+
+### Roles del proyecto
+
+| Rol | Responsabilidad |
+|---|---|
+| Analista de negocio | Definir el problema y las métricas |
+| Estadista / Minero de datos | Explorar datos y entrenar modelos |
+| Analista de TI | Integrar el modelo en producción |
+| Administrador de proyecto | Coordinar el equipo y los recursos |
+
+## Fase 2: Recolectar datos
+
+### Simulación de datos
+
+```{julia}
+#| label: fig-datos-churn
+#| fig-cap: "Datos simulados de clientes con abandono"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, Distributions, DataFrames, Statistics
+Random.seed!(42)
+
+n = 1000
+
+# Simulación de datos de clientes
+datos = DataFrame(
+    cliente_id = 1:n,
+    tiempo_cliente = rand(1:60, n),
+    uso_mensual = rand(Normal(500, 150), n),
+    facturacion = rand(Normal(800, 200), n),
+    quejas = rand(Poisson(0.5), n)
+)
+
+# Generar abandono basado en las variables
+prob_abandono = 1 ./ (1 .+ exp.(-(-2 .+ 0.01 .* datos.quejas .- 0.005 .* datos.tiempo_cliente .+ 0.001 .* datos.facturacion)))
+datos.abandono = rand.(Bernoulli.(prob_abandono))
+
+println("Distribución de abandono:")
+println(combine(groupby(datos, :abandono), nrow => :count))
+
+println("\nResumen estadístico:")
+println(describe(datos[!, [:tiempo_cliente, :uso_mensual, :facturacion, :quejas]]))
+```
+
+### Limpieza de datos
+
+```{julia}
+#| label: fig-limpieza
+#| fig-cap: "Limpieza de datos: valores faltantes y atípicos"
+#| fig-width: 8
+#| fig-height: 4
+
+using Statistics, Plots, StatsPlots
+
+# Verificar valores faltantes
+println("Valores faltantes por columna:")
+println(completecases(datos))
+
+# Detectar atípicos en facturacion
+Q1 = quantile(datos.facturacion, 0.25)
+Q3 = quantile(datos.facturacion, 0.75)
+IQR = Q3 - Q1
+limite_inferior = Q1 - 1.5 * IQR
+limite_superior = Q3 + 1.5 * IQR
+
+atipicos = (datos.facturacion .< limite_inferior) .| (datos.facturacion .> limite_superior)
+println("\nNúmero de atípicos en facturacion: ", sum(atipicos))
+
+# Visualización
+boxplot(["Facturación"], datos.facturacion,
+        title = "Facturación: detección de atípicos",
+        ylabel = "Facturación (\$)", legend = false)
+```
+
+## Fase 3: Análisis de datos
+
+### Análisis exploratorio
+
+```{julia}
+#| label: fig-eda-churn
+#| fig-cap: "Análisis exploratorio: relación de variables con abandono"
+#| fig-width: 10
+#| fig-height: 4
+
+using Plots, StatsPlots
+
+p1 = boxplot(string.(datos.abandono), datos.tiempo_cliente,
+             title = "Tiempo como cliente vs abandono",
+             xlabel = "Abandono", ylabel = "Meses", legend = false)
+p2 = boxplot(string.(datos.abandono), datos.uso_mensual,
+             title = "Uso mensual vs abandono",
+             xlabel = "Abandono", ylabel = "Uso mensual", legend = false)
+p3 = boxplot(string.(datos.abandono), datos.quejas,
+             title = "Quejas vs abandono",
+             xlabel = "Abandono", ylabel = "Quejas", legend = false)
+
+plot(p1, p2, p3, layout = (1, 3), size = (900, 300))
+```
+
+### Matriz de correlación
+
+```{julia}
+#| label: fig-correlacion-churn
+#| fig-cap: "Matriz de correlación de variables"
+#| fig-width: 8
+#| fig-height: 6
+
+using Statistics, Plots
+
+variables = datos[!, [:tiempo_cliente, :uso_mensual, :facturacion, :quejas, :abandono]]
+cor_matrix = cor(Matrix(variables))
+
+heatmap(cor_matrix, c = :coolwarm,
+        title = "Matriz de correlación",
+        xticks = (1:5, names(variables)),
+        yticks = (1:5, names(variables)),
+        colorbar = true)
+```
+
+## Fase 4: Modelado
+
+### División de datos
+
+```{julia}
+#| label: fig-division
+#| fig-cap: "División de datos en entrenamiento y prueba"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, DataFrames
+Random.seed!(42)
+
+# División 70/30
+n = nrow(datos)
+indices = randperm(n)
+train_idx = indices[1:round(Int, 0.7 * n)]
+test_idx = indices[round(Int, 0.7 * n)+1:end]
+
+train = datos[train_idx, :]
+test = datos[test_idx, :]
+
+println("Tamaño de entrenamiento: ", nrow(train))
+println("Tamaño de prueba: ", nrow(test))
+println("\nProporción de abandono en entrenamiento:")
+println(combine(groupby(train, :abandono), nrow => :count))
+println("\nProporción de abandono en prueba:")
+println(combine(groupby(test, :abandono), nrow => :count))
+```
+
+### Modelo de regresión logística
+
+```{julia}
+#| label: fig-modelo-logistico
+#| fig-cap: "Modelo de regresión logística para predecir abandono"
+#| fig-width: 8
+#| fig-height: 4
+
+using GLM, DataFrames
+
+# Modelo de regresión logística
+modelo = glm(@formula(abandono ~ tiempo_cliente + uso_mensual + facturacion + quejas),
+             train, Binomial(), LogitLink())
+
+println("Resumen del modelo:")
+println(modelo)
+
+# Predicciones
+pred_prob = predict(modelo, test)
+pred_clase = ifelse.(pred_prob .> 0.5, 1, 0)
+
+# Matriz de confusión
+println("\nMatriz de confusión:")
+
+# Matriz de confusión manual
+tp = sum((pred_clase .== 1) .& (test.abandono .== 1))
+fp = sum((pred_clase .== 1) .& (test.abandono .== 0))
+fn = sum((pred_clase .== 0) .& (test.abandono .== 1))
+tn = sum((pred_clase .== 0) .& (test.abandono .== 0))
+
+println("\nMatriz de confusión:")
+println("                 Real=1   Real=0")
+println("Predicción=1     $tp      $fp")
+println("Predicción=0     $fn      $tn")
+```
+
+### Evaluación del modelo
+
+```{julia}
+#| label: fig-evaluacion
+#| fig-cap: "Evaluación del modelo: métricas de rendimiento"
+#| fig-width: 8
+#| fig-height: 4
+
+using Statistics, Plots
+
+# Métricas
+accuracy = mean(pred_clase .== test.abandono)
+precision = sum((pred_clase .== 1) .& (test.abandono .== 1)) / sum(pred_clase .== 1)
+recall = sum((pred_clase .== 1) .& (test.abandono .== 1)) / sum(test.abandono .== 1)
+f1 = 2 * precision * recall / (precision + recall)
+
+println("Accuracy: ", round(accuracy, digits = 4))
+println("Precisión: ", round(precision, digits = 4))
+println("Recall: ", round(recall, digits = 4))
+println("F1-score: ", round(f1, digits = 4))
+
+# Curva ROC
+thresholds = range(0, 1, length = 100)
+tpr = Float64[]
+fpr = Float64[]
+for t in thresholds
+    pred_t = ifelse.(pred_prob .> t, 1, 0)
+    tp = sum((pred_t .== 1) .& (test.abandono .== 1))
+    fp = sum((pred_t .== 1) .& (test.abandono .== 0))
+    fn = sum((pred_t .== 0) .& (test.abandono .== 1))
+    tn = sum((pred_t .== 0) .& (test.abandono .== 0))
+    push!(tpr, tp / (tp + fn))
+    push!(fpr, fp / (fp + tn))
+end
+
+plot(fpr, tpr, lw = 2, color = :steelblue,
+     title = "Curva ROC",
+     xlabel = "Tasa de falsos positivos", ylabel = "Tasa de verdaderos positivos",
+     legend = false)
+plot!([0, 1], [0, 1], color = :red, ls = :dash)
+```
+
+### Comparación con Naive Bayes
+
+```{julia}
+#| label: fig-naive-bayes-churn
+#| fig-cap: "Comparación: regresión logística vs Naive Bayes"
+#| fig-width: 8
+#| fig-height: 4
+
+using Statistics, Plots
+
+# Naive Bayes simple (implementación desde cero)
+function naive_bayes(train, test, features)
+    clases = unique(train.abandono)
+    n_clases = length(clases)
+    n_test = nrow(test)
+
+    # Calcular probabilidades condicionales
+    probs = zeros(n_test, n_clases)
+
+    for (i, c) in enumerate(clases)
+        sub = train[train.abandono .== c, :]
+        p_clase = nrow(sub) / nrow(train)
+
+        for row in 1:n_test
+            p = p_clase
+            for f in features
+                media = mean(sub[!, f])
+                sd = std(sub[!, f])
+                p *= exp(-0.5 * ((test[row, f] - media) / sd)^2) / (sd * sqrt(2π))
+            end
+            probs[row, i] = p
+        end
+    end
+
+    return [clases[argmax(probs[i, :])] for i in 1:n_test]
+end
+
+features = [:tiempo_cliente, :uso_mensual, :facturacion, :quejas]
+pred_nb = naive_bayes(train, test, features)
+
+accuracy_nb = mean(pred_nb .== test.abandono)
+println("Accuracy Naive Bayes: ", round(accuracy_nb, digits = 4))
+println("Accuracy Regresión Logística: ", round(accuracy, digits = 4))
+
+# Comparación visual
+bar(["Regresión Logística", "Naive Bayes"], [accuracy, accuracy_nb],
+    color = [:steelblue :coral],
+    title = "Comparación de modelos", ylabel = "Accuracy", legend = false)
+```
+
+## Fase 5: Despliegue y control
+
+### Monitoreo del modelo
+
+```{julia}
+#| label: fig-monitoreo
+#| fig-cap: "Monitoreo del rendimiento del modelo a lo largo del tiempo"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, Plots
+Random.seed!(42)
+
+meses = 1:12
+rendimiento = accuracy .- 0.005 .* meses .+ randn(12) .* 0.02
+
+plot(meses, rendimiento, marker = :circle, color = :steelblue,
+     title = "Monitoreo del rendimiento del modelo",
+     xlabel = "Mes", ylabel = "Accuracy", ylims = (0.6, 0.9), legend = false)
+hline!([0.75], color = :red, ls = :dash, lw = 2)
+annotate!(6, 0.73, text("Umbral de reentrenamiento", 9, :red))
+```
+
+### Interpretación de resultados
+
+El modelo de regresión logística muestra que:
+
+- **Tiempo como cliente**: a mayor tiempo, menor probabilidad de abandono
+- **Quejas**: a mayor número de quejas, mayor probabilidad de abandono
+- **Facturación**: a mayor facturación, mayor probabilidad de abandono
+
+Estos resultados son consistentes con la lógica del negocio: los clientes con más quejas y mayor facturación son más propensos a abandonar.
+
+## Resumen del caso práctico
+
+| Fase | Actividad | Resultado |
+|---|---|---|
+| Definir proyecto | Identificar problema y métricas | Variable objetivo: abandono |
+| Recolectar datos | Simular datos de clientes | 1000 registros |
+| Análisis de datos | EDA y matriz de correlación | Patrones identificados |
+| Modelado | Regresión logística y Naive Bayes | Accuracy ~0.75 |
+| Despliegue y control | Monitoreo del rendimiento | Umbral de reentrenamiento |
+
+```{.tikz}
+%%| filename: flujo-caso-practico
+%%| caption: Flujo del caso práctico integral
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  stage/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.5cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Fases del caso práctico
+  \node[stage] (definir) {Definir\\proyecto};
+  \node[stage, right=of definir] (recolectar) {Recolectar\\datos};
+  \node[stage, right=of recolectar] (analizar) {Análisis\\de datos};
+  \node[stage, below=of analizar] (modelar) {Modelado};
+  \node[stage, left=of modelar] (evaluar) {Evaluación};
+  \node[stage, left=of evaluar] (desplegar) {Despliegue\\y control};
+
+  % Flechas del flujo
+  \draw[arrow] (definir) -- (recolectar);
+  \draw[arrow] (recolectar) -- (analizar);
+  \draw[arrow] (analizar) -- (modelar);
+  \draw[arrow] (modelar) -- (evaluar);
+  \draw[arrow] (evaluar) -- (desplegar);
+  \draw[arrow, dashed] (desplegar) -- ++(-2,0) |- (definir);
+\end{tikzpicture}
+```
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Extiende el caso práctico con nuevas variables (por ejemplo, tipo de plan, método de pago) y evalúa si mejoran el modelo.
+2. Implementa un modelo de Random Forest para predecir abandono y compara su rendimiento con la regresión logística.
+3. Diseña un plan de acción para retener a los clientes identificados como riesgo de abandono.
+4. Investiga cómo se implementaría este modelo en producción (por ejemplo, con Genie o Oxygen).
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Las nuevas variables pueden mejorar el modelo si tienen poder predictivo. Se debe evaluar con validación cruzada y comparar métricas (accuracy, F1, AUC).
+
+2. Random Forest puede capturar relaciones no lineales y mejorar el rendimiento. Se debe comparar con la regresión logística usando las mismas métricas.
+
+3. El plan de acción puede incluir: ofertas personalizadas, descuentos, mejora del servicio al cliente, encuestas de satisfacción.
+
+4. El modelo se puede desplegar con Genie (aplicación web en Julia) u Oxygen (API REST en Julia). Se debe monitorear el rendimiento en producción y reentrenar periódicamente.
+
+**Nota pedagógica**: Este caso práctico integra todos los conceptos del libro. Enfatizar que el proceso de análisis predictivo es iterativo: los resultados del monitoreo pueden llevar a redefinir el problema o recolectar más datos.
 :::

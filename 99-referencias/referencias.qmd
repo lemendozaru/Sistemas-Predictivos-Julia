@@ -1,5 +1,99 @@
-# referencias
+# Referencias {.unnumbered}
 
-::: {.callout-warning}
-Capítulo en construcción.
-:::
+## Referencias bibliográficas
+
+| Autor | Año | Título | Lugar | Editorial | ISBN |
+|---|---|---|---|---|---|
+| Vijay Kotu, Bala Deshpande | 2014 | Predictive Analytics and Data Mining: Concepts and Practice with RapidMiner | USA | Morgan Kaufmann | 978-0128016503 |
+| Arthur Zhang | 2017 | Algorithms, Data Science Data Mining, Statistics, Big Data, and Predictive Analysis to Improve Business Work, and Life | | CreateSpace Independent Publishing Platform | 978-1544603971 |
+| Ashish Kumar | 2016 | Learning Predictive Analytics with Python | | Packt Publishing | 978-1783983261 |
+| Eric Siegel | 2013 | Predictive Analytics: The Power to Predict Who Will Click, Buy, Lie, or Die | USA | John Wiley & Sons | 978-1118416853 |
+| Enrique Castillo, José Manuel Gutiérrez, Ali S. Hadi | | Sistemas expertos y modelos de redes probabilísticas | | | |
+
+## Referencias digitales
+
+| Autor | Fecha de recuperación | Título | Vínculo |
+|---|---|---|---|
+| Augusto Pereira González | 24 de junio del 2024 | Análisis predictivo de datos mediante técnicas de regresión estadística | http://eprints.ucm.es/11389/1/Analisis_Predictivo_de_Datos.pdf |
+
+## Bibliografía complementaria
+
+### Libros de estadística y probabilidad
+
+- Casella, G., & Berger, R. L. (2002). *Statistical Inference* (2nd ed.). Duxbury.
+- Ross, S. M. (2014). *Introduction to Probability Models* (11th ed.). Academic Press.
+- Murphy, K. P. (2012). *Machine Learning: A Probabilistic Perspective*. MIT Press.
+
+### Libros de aprendizaje automático
+
+- Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*. Springer.
+- Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.). Springer.
+- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2013). *An Introduction to Statistical Learning*. Springer.
+
+### Libros de análisis predictivo
+
+- Kuhn, M., & Johnson, K. (2013). *Applied Predictive Modeling*. Springer.
+- Shmueli, G., & Lichtendahl, K. C. (2016). *Practical Time Series Forecasting with R*. Axelrod Schnall.
+- Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts.
+
+### Libros de redes bayesianas
+
+- Koller, D., & Friedman, N. (2009). *Probabilistic Graphical Models: Principles and Techniques*. MIT Press.
+- Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann.
+- Jensen, F. V., & Nielsen, T. D. (2007). *Bayesian Networks and Decision Graphs* (2nd ed.). Springer.
+
+### Libros de modelos ocultos de Markov
+
+- Rabiner, L. R. (1989). A tutorial on hidden Markov models and selected applications in speech recognition. *Proceedings of the IEEE*, 77(2), 257-286.
+- Ephraim, Y., & Merhav, N. (2002). Hidden Markov processes. *IEEE Transactions on Information Theory*, 48(6), 1518-1569.
+
+### Libros de LDA y modelos de temas
+
+- Blei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet Allocation. *Journal of Machine Learning Research*, 3, 993-1022.
+- Steyvers, M., & Griffiths, T. (2007). Probabilistic topic models. In *Handbook of Latent Semantic Analysis* (pp. 427-448). Lawrence Erlbaum Associates.
+
+### Libros de GMM
+
+- McLachlan, G. J., & Peel, D. (2000). *Finite Mixture Models*. Wiley.
+- Reynolds, D. A. (2009). Gaussian Mixture Models. In *Encyclopedia of Biometrics* (pp. 659-663). Springer.
+
+### Libros de Author-Topic Model
+
+- Rosen-Zvi, M., Griffiths, T., Steyvers, M., & Smyth, P. (2004). The Author-Topic Model for authors and documents. In *Proceedings of the 20th Conference on Uncertainty in Artificial Intelligence* (pp. 487-494).
+- Newman, D., & Baldwin, T. (2006). *Exploiting topic-based author profiling*. In *Proceedings of the 20th Pacific Asia Conference on Language, Information and Computation*.
+
+### Libros de Julia
+
+- Bezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to numerical computing. *SIAM Review*, 59(1), 65-98.
+- Balbaert, I. (2015). *Getting Started with Julia*. Packt Publishing.
+- Sengupta, A. (2016). *Julia High Performance*. Packt Publishing.
+- Kwong, T. (2017). *Hands-On Design Patterns with Julia*. Packt Publishing.
+
+### Libros de programación probabilística en Julia
+
+- Ge, H., Xu, K., & Ghahramani, Z. (2018). Turing: A language for flexible probabilistic inference. In *Proceedings of the 21st International Conference on Artificial Intelligence and Statistics* (pp. 1682-1690).
+- Särkkä, S., & Solin, A. (2019). *Applied Stochastic Differential Equations*. Cambridge University Press.
+
+### Recursos en línea
+
+- Julia: https://julialang.org/
+- Julia Documentation: https://docs.julialang.org/
+- Distributions.jl: https://github.com/JuliaStats/Distributions.jl
+- DataFrames.jl: https://github.com/JuliaData/DataFrames.jl
+- Plots.jl: https://github.com/JuliaPlots/Plots.jl
+- StatsPlots.jl: https://github.com/JuliaPlots/StatsPlots.jl
+- StatsBase.jl: https://github.com/JuliaStats/StatsBase.jl
+- Turing.jl: https://github.com/TuringLang/Turing.jl
+- HiddenMarkovModels.jl: https://github.com/aren-lee/HiddenMarkovModels.jl
+- GLM.jl: https://github.com/JuliaStats/GLM.jl
+- Quarto: https://quarto.org/docs/
+- TikZ: https://www.ctan.org/pkg/pgf
+- TikZJax: https://tikzjax.com/
+
+### Herramientas de software
+
+- Bezanson, J., et al. (2024). *Julia: A Language for Numerical Computing*. https://julialang.org/
+- Posit. (2024). *Quarto: Open-source scientific and technical publishing system*. https://quarto.org/
+- JuliaStats. (2024). *Distributions.jl: A Julia package for probability distributions and associated functions*. https://github.com/JuliaStats/Distributions.jl
+- JuliaData. (2024). *DataFrames.jl: In-memory tabular data in Julia*. https://github.com/JuliaData/DataFrames.jl
+- TuringLang. (2024). *Turing.jl: A Julia library for probabilistic programming*. https://github.com/TuringLang/Turing.jl

@@ -1,5 +1,346 @@
-# 03-herramientas-sistemas-predictivos
+# Herramientas de sistemas predictivos
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué son las herramientas de sistemas predictivos?
+
+Las **herramientas de sistemas predictivos** son el conjunto de tecnologías (lenguajes, bibliotecas, plataformas, software y sistemas de almacenamiento) que permiten construir, desplegar y mantener sistemas predictivos en producción.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en las herramientas como el "taller" donde construyes tus sistemas predictivos. Los lenguajes de programación son las herramientas manuales; las bibliotecas son las piezas prefabricadas; las plataformas son las máquinas; el software estadístico son los instrumentos de precisión; y el almacenamiento es el almacén donde guardas los materiales.
+:::
+
+## Lenguajes de programación
+
+### R
+
+**R** es un lenguaje especializado en estadística y análisis de datos. Es ideal para prototipado rápido y análisis exploratorio.
+
+**Ventajas**:
+- Ecosistema estadístico maduro (CRAN)
+- Sintaxis concisa para análisis de datos
+- Visualización de alta calidad (ggplot2)
+
+**Desventajas**:
+- Rendimiento inferior a Python y Julia para grandes volúmenes
+- Menos versátil para producción
+
+### Python
+
+**Python** es un lenguaje versátil con un ecosistema científico muy desarrollado. Es ideal para producción y para integrar modelos con sistemas existentes.
+
+**Ventajas**:
+- Ecosistema científico completo (NumPy, pandas, scikit-learn)
+- Versátil para producción (APIs, servicios web)
+- Gran comunidad y documentación
+
+**Desventajas**:
+- Sintaxis más verbose que R para análisis estadístico
+- Requiere más configuración para análisis exploratorio
+
+### Julia
+
+**Julia** es un lenguaje de programación de alto nivel, de alto rendimiento y de propósito general, diseñado para la computación científica y numérica. Combina la facilidad de uso de Python con la velocidad de C.
+
+**Ventajas**:
+- Rendimiento cercano a C (compilación JIT)
+- Sintaxis matemática natural
+- Ecosistema científico en crecimiento (Distributions, Turing, DataFrames)
+
+**Desventajas**:
+- Tiempo de compilación inicial (JIT)
+- Comunidad más pequeña que R y Python
+- Menos bibliotecas para algunos dominios específicos
+
+```{julia}
+#| label: fig-julia-ejemplo
+#| fig-cap: "Julia: análisis de datos con DataFrames"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, Distributions, DataFrames, Statistics, Plots, StatsPlots
+Random.seed!(42)
+
+datos = DataFrame(
+    grupo = vcat(fill("A", 50), fill("B", 50)),
+    valor = vcat(rand(Normal(10, 2), 50), rand(Normal(15, 3), 50))
+)
+
+# Estadísticas por grupo
+for g in ["A", "B"]
+    sub = datos[datos.grupo .== g, :]
+    println("Grupo $g: media = ", round(mean(sub.valor), digits = 2))
+end
+
+# Visualización
+boxplot(datos.grupo, datos.valor, color = [:steelblue :coral],
+        title = "Comparación de grupos", xlabel = "Grupo", ylabel = "Valor",
+        legend = false)
+```
+
+### Comparación R vs Python vs Julia
+
+| Característica | R | Python | Julia |
+|---|---|---|---|
+| Enfoque principal | Estadística y análisis de datos | Propósito general | Computación científica |
+| Ecosistema estadístico | CRAN (muy maduro) | scipy, statsmodels | Distributions, Turing |
+| Aprendizaje automático | caret, mlr | scikit-learn, TensorFlow | MLJ, Flux |
+| Visualización | ggplot2 | matplotlib, seaborn | Plots, Makie |
+| Producción | Plumber, Shiny | Flask, FastAPI | Genie, Oxygen |
+| Velocidad | Menor | Media | Alta (JIT) |
+
+## Bibliotecas para minería de datos
+
+### R
+
+| Biblioteca | Uso |
+|---|---|
+| `dplyr` | Manipulación de datos |
+| `tidyr` | Limpieza de datos |
+| `caret` | Modelado predictivo |
+| `mlr3` | Aprendizaje automático |
+| `randomForest` | Bosques aleatorios |
+| `xgboost` | Gradient boosting |
+
+### Python
+
+| Biblioteca | Uso |
+|---|---|
+| `pandas` | Manipulación de datos |
+| `scikit-learn` | Aprendizaje automático |
+| `xgboost` | Gradient boosting |
+| `lightgbm` | Gradient boosting |
+| `tensorflow` | Deep learning |
+| `pytorch` | Deep learning |
+
+### Julia
+
+| Biblioteca | Uso |
+|---|---|
+| `DataFrames` | Manipulación de datos |
+| `MLJ` | Aprendizaje automático |
+| `Flux` | Deep learning |
+| `Turing` | Programación probabilística |
+| `Distributions` | Distribuciones probabilísticas |
+| `StatsBase` | Estadísticas básicas |
+
+```{julia}
+#| label: fig-bibliotecas
+#| fig-cap: "Bibliotecas de minería de datos en R, Python y Julia"
+#| fig-width: 8
+#| fig-height: 4
+
+println("Bibliotecas de R para minería de datos:")
+println("- dplyr: manipulación de datos")
+println("- caret: modelado predictivo")
+println("- randomForest: bosques aleatorios")
+println("- xgboost: gradient boosting\n")
+
+println("Bibliotecas de Python para minería de datos:")
+println("- pandas: manipulación de datos")
+println("- scikit-learn: aprendizaje automático")
+println("- xgboost: gradient boosting")
+println("- tensorflow: deep learning\n")
+
+println("Bibliotecas de Julia para minería de datos:")
+println("- DataFrames: manipulación de datos")
+println("- MLJ: aprendizaje automático")
+println("- Flux: deep learning")
+println("- Turing: programación probabilística")
+```
+
+## Plataformas para análisis de datos
+
+### Plataformas locales
+
+- **Jupyter Notebook**: entorno interactivo para análisis de datos (Python, R, Julia)
+- **RStudio**: IDE para R
+- **VS Code**: editor con extensiones para R, Python y Julia
+- **Neovim**: editor con plugins para R, Python y Julia
+- **Pluto.jl**: notebooks reactivos para Julia
+
+### Plataformas en la nube
+
+- **Google Colab**: notebooks en la nube con GPU gratuita
+- **Kaggle**: plataforma de competiciones de ciencia de datos
+- **Databricks**: plataforma de análisis de datos a gran escala
+- **AWS SageMaker**: plataforma de machine learning de AWS
+
+### Plataformas de despliegue
+
+- **Shiny**: aplicaciones web interactivas con R
+- **Streamlit**: aplicaciones web interactivas con Python
+- **Genie**: aplicaciones web interactivas con Julia
+- **FastAPI**: APIs para modelos predictivos (Python)
+- **Oxygen**: APIs para modelos predictivos (Julia)
+
+```{julia}
+#| label: fig-plataformas
+#| fig-cap: "Plataformas para análisis de datos"
+#| fig-width: 8
+#| fig-height: 4
+
+using DataFrames
+
+plataformas = DataFrame(
+    tipo = ["Local", "Local", "Local", "Nube", "Nube", "Despliegue", "Despliegue"],
+    nombre = ["Jupyter", "RStudio", "Pluto.jl", "Colab", "Databricks", "Shiny", "Genie"],
+    lenguaje = ["Python/R/Julia", "R", "Julia", "Python", "Python/R/Julia", "R", "Julia"]
+)
+
+println(plataformas)
+```
+
+## Software estadístico
+
+### Software libre
+
+- **R**: lenguaje y entorno estadístico
+- **Python (scipy, statsmodels)**: bibliotecas estadísticas
+- **Julia (Distributions, Turing)**: bibliotecas estadísticas
+- **Octave**: alternativa libre a MATLAB
+- **Scilab**: alternativa libre a MATLAB
+
+### Software propietario
+
+- **MATLAB**: análisis numérico y estadístico
+- **SPSS**: análisis estadístico en ciencias sociales
+- **SAS**: análisis estadístico en empresas
+- **Stata**: análisis estadístico en economía
+
+```{julia}
+#| label: fig-software
+#| fig-cap: "Software estadístico: comparación"
+#| fig-width: 8
+#| fig-height: 4
+
+using DataFrames
+
+software = DataFrame(
+    nombre = ["R", "Python", "Julia", "MATLAB", "SPSS", "SAS", "Stata"],
+    licencia = ["Libre", "Libre", "Libre", "Propietario", "Propietario", "Propietario", "Propietario"],
+    uso_principal = ["Estadística general", "Ciencia de datos", "Computación científica",
+                     "Ingeniería", "Ciencias sociales", "Empresas", "Economía"]
+)
+
+println(software)
+```
+
+## Herramientas de almacenamiento
+
+### Batch
+
+El procesamiento **batch** procesa grandes volúmenes de datos en lotes, generalmente de forma programada.
+
+**Herramientas**:
+- **Hadoop**: ecosistema de procesamiento batch
+- **Spark**: procesamiento distribuido
+- **Apache Airflow**: orquestación de flujos batch
+
+### Streaming
+
+El procesamiento **streaming** procesa datos en tiempo real, a medida que llegan.
+
+**Herramientas**:
+- **Apache Kafka**: plataforma de streaming de eventos
+- **Apache Flink**: procesamiento de streams
+- **Apache Spark Streaming**: extensión de Spark para streaming
+
+```{julia}
+#| label: fig-almacenamiento
+#| fig-cap: "Herramientas de almacenamiento: batch vs streaming"
+#| fig-width: 8
+#| fig-height: 4
+
+println("Procesamiento Batch:")
+println("- Procesa grandes volúmenes en lotes")
+println("- Ejemplo: Hadoop, Spark")
+println("- Latencia: alta (minutos a horas)")
+println("- Caso de uso: análisis histórico\n")
+
+println("Procesamiento Streaming:")
+println("- Procesa datos en tiempo real")
+println("- Ejemplo: Kafka, Flink")
+println("- Latencia: baja (milisegundos a segundos)")
+println("- Caso de uso: detección de fraude, monitoreo")
+```
+
+## Ejemplo integrador: pipeline de sistema predictivo
+
+```{julia}
+#| label: fig-pipeline
+#| fig-cap: "Pipeline de un sistema predictivo"
+#| fig-width: 8
+#| fig-height: 4
+
+println("Pipeline de un sistema predictivo:")
+println("1. Recolección de datos (Batch/Streaming)")
+println("2. Almacenamiento (Base de datos, Data Lake)")
+println("3. Procesamiento (ETL, limpieza)")
+println("4. Modelado (R, Python, Julia)")
+println("5. Evaluación (métricas, validación)")
+println("6. Despliegue (API, Shiny, Genie)")
+println("7. Monitoreo (rendimiento, deriva)")
+```
+
+```{.tikz}
+%%| filename: pipeline-sistema-predictivo
+%%| caption: Pipeline de un sistema predictivo
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  stage/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=2.5cm, minimum height=1cm, align=center},
+  arrow/.style={->, thick}
+]
+  % Etapas del pipeline
+  \node[stage] (recoleccion) {Recolección\\de datos};
+  \node[stage, right=of recoleccion] (almacenamiento) {Almacenamiento};
+  \node[stage, right=of almacenamiento] (procesamiento) {Procesamiento\\ETL};
+  \node[stage, below=of procesamiento] (modelado) {Modelado};
+  \node[stage, left=of modelado] (evaluacion) {Evaluación};
+  \node[stage, left=of evaluacion] (despliegue) {Despliegue};
+  \node[stage, below=of despliegue] (monitoreo) {Monitoreo};
+
+  % Flechas del pipeline
+  \draw[arrow] (recoleccion) -- (almacenamiento);
+  \draw[arrow] (almacenamiento) -- (procesamiento);
+  \draw[arrow] (procesamiento) -- (modelado);
+  \draw[arrow] (modelado) -- (evaluacion);
+  \draw[arrow] (evaluacion) -- (despliegue);
+  \draw[arrow] (despliegue) -- (monitoreo);
+  \draw[arrow, dashed] (monitoreo) -- ++(-2,0) |- (recoleccion);
+\end{tikzpicture}
+```
+
+## Resumen
+
+| Categoría | Herramientas principales |
+|---|---|
+| Lenguajes | R, Python, Julia |
+| Bibliotecas | dplyr, pandas, DataFrames, scikit-learn, MLJ, caret |
+| Plataformas | Jupyter, RStudio, Pluto.jl, Colab, Databricks |
+| Software estadístico | R, Python, Julia, MATLAB, SPSS, SAS |
+| Almacenamiento | Hadoop, Spark (batch); Kafka, Flink (streaming) |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Compara R, Python y Julia para un proyecto de análisis predictivo de tu elección. ¿Cuál elegirías y por qué?
+2. Investiga una plataforma de análisis de datos (Jupyter, RStudio, Pluto.jl, Colab, Databricks) y describe sus ventajas y desventajas.
+3. Explica la diferencia entre procesamiento batch y streaming. Da un ejemplo de cada uno.
+4. Diseña un pipeline de sistema predictivo para un problema de tu área de interés, especificando las herramientas que usarías en cada etapa.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. La elección depende del contexto: R es mejor para análisis estadístico y prototipado; Python es mejor para producción y versatilidad; Julia es mejor para computación científica de alto rendimiento. Para un proyecto de análisis exploratorio, R puede ser más rápido; para un sistema en producción, Python puede ser más adecuado; para cómputo numérico intensivo, Julia puede ser la mejor opción.
+
+2. Jupyter es versátil pero requiere configuración; RStudio es específico para R; Pluto.jl es reactivo pero específico para Julia; Colab es gratuito pero requiere internet; Databricks es potente pero costoso.
+
+3. Batch procesa grandes volúmenes en lotes (latencia alta); streaming procesa datos en tiempo real (latencia baja). Ejemplo de batch: análisis de ventas mensuales; ejemplo de streaming: detección de fraude en transacciones.
+
+4. El pipeline debe incluir: recolección (Kafka para streaming), almacenamiento (base de datos), procesamiento (Spark), modelado (scikit-learn o MLJ), despliegue (FastAPI o Genie), monitoreo (Prometheus).
+
+**Nota pedagógica**: El ejercicio 4 es clave para que los estudiantes integren todos los conceptos del capítulo. Enfatizar que la elección de herramientas depende del contexto y de los requisitos del proyecto.
 :::

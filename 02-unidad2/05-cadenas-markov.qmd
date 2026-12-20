@@ -1,5 +1,322 @@
-# 05-cadenas-markov
+# Cadenas de Markov
 
-::: {.callout-warning}
-Capítulo en construcción.
+## ¿Qué es una cadena de Markov?
+
+Una **cadena de Markov** es un proceso estocástico que modela una secuencia de estados donde la probabilidad de transición a un nuevo estado depende únicamente del estado actual, no de los estados anteriores. Esta es la **propiedad de Markov**.
+
+$$P(X_t | X_{t-1}, X_{t-2}, \dots, X_1) = P(X_t | X_{t-1})$$
+
+::: {.callout-note}
+## Intuición
+
+Piensa en una cadena de Markov como un "sistema sin memoria". Si estás en un estado, lo que ocurra a continuación solo depende de dónde estás ahora, no de cómo llegaste ahí. Por ejemplo, el clima de mañana depende (en un modelo simplificado) del clima de hoy, no del de la semana pasada.
+:::
+
+## Componentes de una cadena de Markov
+
+### Estados
+
+Los **estados** son los valores posibles que puede tomar la variable aleatoria en cada instante de tiempo. El conjunto de estados se llama **espacio de estados** $S$.
+
+### Matriz de transición
+
+La **matriz de transición** $P$ contiene las probabilidades de pasar de un estado $i$ a un estado $j$ en un paso:
+
+$$P_{ij} = P(X_{t+1} = j | X_t = i)$$
+
+Propiedades:
+- Cada fila suma 1: $\sum_j P_{ij} = 1$
+- Todas las entradas son no negativas: $P_{ij} \geq 0$
+
+### Distribución inicial
+
+La **distribución inicial** $\pi^{(0)}$ es la distribución de probabilidad del estado en el instante inicial.
+
+```{.tikz}
+%%| filename: cadena-markov
+%%| caption: Cadena de Markov de primer orden
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[
+  node distance=1.5cm,
+  box/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=1.2cm, minimum height=0.8cm, align=center},
+  arrow/.style={->, thick}
+]
+  \node[box] (x1) {$X_1$};
+  \node[box, right=of x1] (x2) {$X_2$};
+  \node[box, right=of x2] (x3) {$X_3$};
+  \node[box, right=of x3] (x4) {$X_4$};
+
+  \draw[arrow] (x1) -- (x2);
+  \draw[arrow] (x2) -- (x3);
+  \draw[arrow] (x3) -- (x4);
+\end{tikzpicture}
+```
+
+## Ejemplo: modelo del clima
+
+```{julia}
+#| label: fig-clima
+#| fig-cap: "Cadena de Markov: modelo del clima con tres estados"
+#| fig-width: 8
+#| fig-height: 4
+
+using Statistics
+
+# Matriz de transición: soleado -> {soleado, nublado, lluvioso}
+P = [0.7 0.2 0.1;
+     0.3 0.4 0.3;
+     0.2 0.3 0.5]
+
+estados = ["soleado", "nublado", "lluvioso"]
+
+println("Matriz de transición:")
+println(P)
+println("\nVerificación: cada fila suma 1")
+println(sum(P, dims = 2))
+```
+
+### Simulación de la cadena
+
+```{julia}
+#| label: fig-simulacion
+#| fig-cap: "Simulación de la cadena de Markov del clima"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, StatsBase, Plots
+Random.seed!(42)
+
+P = [0.7 0.2 0.1;
+     0.3 0.4 0.3;
+     0.2 0.3 0.5]
+estados = ["soleado", "nublado", "lluvioso"]
+
+# Simulación de la cadena
+n = 100
+secuencia = zeros(Int, n)
+secuencia[1] = 1
+
+for i in 2:n
+    secuencia[i] = sample(1:3, ProbabilityWeights(P[secuencia[i-1], :]))
+end
+
+# Frecuencias
+frecuencias = [count(==(i), secuencia) / n for i in 1:3]
+bar(estados, frecuencias, color = [:steelblue :coral :gray],
+    title = "Distribución empírica después de 100 pasos",
+    ylabel = "Frecuencia relativa", legend = false)
+```
+
+## Propiedades de las cadenas de Markov
+
+### Distribución estacionaria
+
+La **distribución estacionaria** $\pi$ es una distribución que no cambia después de una transición:
+
+$$\pi = \pi P$$
+
+Es decir, $\pi$ es el vector propio izquierdo de $P$ con valor propio 1.
+
+```{julia}
+#| label: fig-estacionaria
+#| fig-cap: "Distribución estacionaria de la cadena de Markov"
+#| fig-width: 8
+#| fig-height: 4
+
+using Plots
+
+P = [0.7 0.2 0.1;
+     0.3 0.4 0.3;
+     0.2 0.3 0.5]
+estados = ["soleado", "nublado", "lluvioso"]
+
+# Cálculo de la distribución estacionaria
+# Método: iteración de potencia
+pi = [1/3, 1/3, 1/3]
+for _ in 1:1000
+    global pi = vec(transpose(pi) * P)
+end
+
+println("Distribución estacionaria (iteración): ", pi)
+println("πP = ", transpose(pi) * P)
+println("¿Es estacionaria? = ", all(abs.(transpose(pi) * P .- pi) .< 1e-6))
+
+# Visualización
+bar(estados, vec(pi), color = [:steelblue :coral :gray],
+    title = "Distribución estacionaria",
+    ylabel = "Probabilidad", legend = false)
+```
+
+### Convergencia
+
+Bajo ciertas condiciones (irreducibilidad y aperiodicidad), la distribución de la cadena converge a la distribución estacionaria independientemente de la distribución inicial.
+
+```{julia}
+#| label: fig-convergencia
+#| fig-cap: "Convergencia a la distribución estacionaria"
+#| fig-width: 8
+#| fig-height: 4
+
+using Plots
+
+P = [0.7 0.2 0.1;
+     0.3 0.4 0.3;
+     0.2 0.3 0.5]
+estados = ["soleado", "nublado", "lluvioso"]
+
+# Diferentes distribuciones iniciales
+iniciales = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+plots = []
+for k in 1:3
+    pi = iniciales[k]
+    historia = zeros(50, 3)
+    for i in 1:50
+        pi = P' * pi
+        historia[i, :] = pi
+    end
+    p = plot(1:50, historia, label = estados, lw = 2,
+             title = "Inicial: $(estados[k])",
+             xlabel = "Paso", ylabel = "Probabilidad")
+    push!(plots, p)
+end
+
+plot(plots..., layout = (1, 3), size = (900, 300))
+```
+
+### Estados absorbentes
+
+Un **estado absorbente** es un estado del que no se puede salir: $P_{ii} = 1$.
+
+```{julia}
+#| label: fig-absorbente
+#| fig-cap: "Cadena de Markov con estado absorbente"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, StatsBase, Plots
+Random.seed!(42)
+
+# Matriz con estado absorbente (estado 3)
+P_abs = [0.5 0.5 0.0;
+         0.3 0.4 0.3;
+         0.0 0.0 1.0]
+estados_abs = ["A", "B", "C"]
+
+println("Matriz con estado absorbente (C):")
+println(P_abs)
+
+# Simulación
+n = 100
+secuencia = zeros(Int, n)
+secuencia[1] = 1
+
+for i in 2:n
+    secuencia[i] = sample(1:3, ProbabilityWeights(P_abs[secuencia[i-1], :]))
+end
+
+frecuencias = [count(==(i), secuencia) / n for i in 1:3]
+bar(estados_abs, frecuencias, color = [:steelblue :coral :gray],
+    title = "Distribución con estado absorbente",
+    ylabel = "Frecuencia relativa", legend = false)
+```
+
+## Aplicaciones de las cadenas de Markov
+
+### Modelado de texto
+
+Las cadenas de Markov se usan para modelar secuencias de palabras o caracteres.
+
+```{julia}
+#| label: fig-texto
+#| fig-cap: "Cadena de Markov para modelado de texto"
+#| fig-width: 8
+#| fig-height: 4
+
+# Texto de ejemplo
+texto = "el gato come pescado el gato duerme el perro come el gato"
+palabras = split(texto, " ")
+
+# Construir matriz de transición
+estados_unicos = unique(palabras)
+n_estados = length(estados_unicos)
+idx = Dict(palabra => i for (i, palabra) in enumerate(estados_unicos))
+
+P_texto = zeros(n_estados, n_estados)
+for i in 1:(length(palabras) - 1)
+    P_texto[idx[palabras[i]], idx[palabras[i+1]]] += 1
+end
+
+# Normalizar
+for i in 1:n_estados
+    if sum(P_texto[i, :]) > 0
+        P_texto[i, :] = P_texto[i, :] ./ sum(P_texto[i, :])
+    end
+end
+
+println("Matriz de transición de palabras:")
+println(round.(P_texto, digits = 2))
+```
+
+### Predicción de series temporales
+
+Las cadenas de Markov se usan para predecir el próximo estado de una serie temporal discreta.
+
+```{julia}
+#| label: fig-series
+#| fig-cap: "Predicción de series temporales con cadenas de Markov"
+#| fig-width: 8
+#| fig-height: 4
+
+using Random, StatsBase, Plots
+Random.seed!(42)
+
+# Serie temporal simulada
+n = 200
+serie = zeros(Int, n)
+serie[1] = 1
+
+# Matriz de transición
+P_serie = [0.7 0.3; 0.4 0.6]
+
+for i in 2:n
+    serie[i] = sample(1:2, ProbabilityWeights(P_serie[serie[i-1], :]))
+end
+
+plot(1:n, serie, color = :steelblue,
+     title = "Serie temporal generada por cadena de Markov",
+     xlabel = "Tiempo", ylabel = "Estado", legend = false)
+```
+
+## Resumen
+
+| Concepto | Definición |
+|---|---|
+| Cadena de Markov | Proceso estocástico con propiedad de Markov |
+| Matriz de transición | $P_{ij} = P(X_{t+1} = j | X_t = i)$ |
+| Distribución estacionaria | $\pi = \pi P$ |
+| Estado absorbente | $P_{ii} = 1$ |
+| Propiedad de Markov | $P(X_t | X_{t-1}, \dots, X_1) = P(X_t | X_{t-1})$ |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Construye una cadena de Markov para modelar el estado de ánimo de una persona (feliz, neutral, triste) con una matriz de transición inventada. Calcula la distribución estacionaria.
+2. Simula una cadena de Markov con la matriz del ejemplo del clima y calcula la distribución empírica después de 1000 pasos. Compara con la distribución estacionaria.
+3. Explica con tus palabras la propiedad de Markov. ¿Por qué es importante para los sistemas predictivos?
+4. Investiga una aplicación real de las cadenas de Markov en tu área de interés (por ejemplo, finanzas, salud, tecnología) y describe cómo se modela el problema.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. La matriz de transición debe tener filas que sumen 1. La distribución estacionaria se calcula como el vector propio izquierdo con valor propio 1.
+
+2. La distribución empírica después de 1000 pasos debe acercarse a la distribución estacionaria. La velocidad de convergencia depende de la segunda componente propia más grande de la matriz de transición.
+
+3. La propiedad de Markov establece que el futuro depende solo del presente, no del pasado. Es importante porque simplifica el modelado y permite hacer predicciones con un estado limitado de información.
+
+4. Ejemplo: en finanzas, el precio de una acción se puede modelar como una cadena de Markov donde los estados son "sube", "baja", "estable". En salud, el estado de un paciente se puede modelar como una cadena de Markov con estados "mejor", "igual", "peor".
+
+**Nota pedagógica**: El ejercicio 2 es útil para que los estudiantes experimenten con la convergencia de las cadenas de Markov. Enfatizar que la distribución estacionaria es única bajo condiciones de irreducibilidad y aperiodicidad.
 :::
