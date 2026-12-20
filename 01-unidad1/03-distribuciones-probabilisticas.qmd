@@ -1,0 +1,346 @@
+# Distribuciones probabilísticas
+
+## ¿Qué es una distribución probabilística?
+
+Una **distribución probabilística** describe cómo se distribuyen los valores de una variable aleatoria. Para variables discretas, se describe mediante una **función de probabilidad** $P(X = x)$. Para variables continuas, mediante una **función de densidad** $f(x)$.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en una distribución como un "mapa de frecuencias" que nos dice qué valores son más probables. Si lanzamos un dado muchas veces, cada cara aparece aproximadamente 1/6 de las veces; esa es su distribución. Si medimos la temperatura de un motor muchas veces, los valores se concentran alrededor de una media con cierta dispersión; esa es su distribución.
+:::
+
+## Distribuciones discretas
+
+### Bernoulli
+
+Modela un experimento con dos resultados posibles (éxito/fracaso) con probabilidad $p$ de éxito.
+
+$$P(X = 1) = p, \quad P(X = 0) = 1 - p$$
+
+```{julia}
+#| label: fig-bernoulli
+#| fig-cap: "Distribución Bernoulli con p = 0.3"
+#| fig-width: 8
+#| fig-height: 4
+
+using Plots
+
+bar(["0 (fracaso)", "1 (éxito)"], [0.7, 0.3],
+    title = "Distribución Bernoulli (p = 0.3)",
+    ylabel = "Probabilidad", color = [:gray :steelblue], legend = false)
+```
+
+### Binomial
+
+Modela el número de éxitos en $n$ ensayos independientes con probabilidad $p$ de éxito.
+
+$$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$
+
+```{julia}
+#| label: fig-binomial
+#| fig-cap: "Distribución Binomial con n = 10, p = 0.3"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = 0:10
+bar(x, pdf.(Binomial(10, 0.3), x),
+    title = "Distribución Binomial (n = 10, p = 0.3)",
+    xlabel = "Número de éxitos", ylabel = "Probabilidad",
+    color = :steelblue, legend = false)
+```
+
+### Poisson
+
+Modela el número de eventos que ocurren en un intervalo de tiempo o espacio, con tasa $\lambda$.
+
+$$P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
+
+```{julia}
+#| label: fig-poisson
+#| fig-cap: "Distribución Poisson con λ = 3"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = 0:15
+bar(x, pdf.(Poisson(3), x),
+    title = "Distribución Poisson (λ = 3)",
+    xlabel = "Número de eventos", ylabel = "Probabilidad",
+    color = :coral, legend = false)
+```
+
+### Categórica
+
+Modela una variable con $k$ categorías mutuamente excluyentes, cada una con probabilidad $p_i$.
+
+$$P(X = i) = p_i, \quad \sum_{i=1}^k p_i = 1$$
+
+```{julia}
+#| label: fig-categorica
+#| fig-cap: "Distribución Categórica con probabilidades (0.2, 0.5, 0.3)"
+#| fig-width: 8
+#| fig-height: 4
+
+using Plots
+
+bar(["A", "B", "C"], [0.2, 0.5, 0.3],
+    title = "Distribución Categórica",
+    ylabel = "Probabilidad", color = [:steelblue :coral :gray], legend = false)
+```
+
+### Multinomial
+
+Generaliza la binomial a $k$ categorías. Modela el número de ocurrencias de cada categoría en $n$ ensayos independientes.
+
+$$P(X_1 = k_1, \dots, X_m = k_m) = \frac{n!}{k_1! \cdots k_m!} p_1^{k_1} \cdots p_m^{k_m}$$
+
+```{julia}
+#| label: fig-multinomial
+#| fig-cap: "Muestras de una distribución Multinomial(n = 20, p = (0.2, 0.5, 0.3))"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Random, Statistics, Plots
+Random.seed!(42)
+
+muestras = rand(Multinomial(20, [0.2, 0.5, 0.3]), 100)
+medias = vec(mean(muestras, dims = 2))
+
+bar(["A", "B", "C"], medias,
+    title = "Media de 100 muestras Multinomial(20, (0.2, 0.5, 0.3))",
+    ylabel = "Conteo medio", color = [:steelblue :coral :gray], legend = false)
+```
+
+## Distribuciones continuas
+
+### Normal
+
+La distribución normal es la base de gran parte de la inferencia estadística. Se caracteriza por su media $\mu$ y desviación estándar $\sigma$.
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+```{.tikz}
+%%| filename: normal-curve
+%%| caption: Curva de densidad normal estándar
+\begin{tikzpicture}[scale=1.2, yscale=1.8]
+  \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.5) node[above] {$f(x)$};
+  \draw[thick,domain=-3.5:3.5,samples=100] plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[dashed] (-1,0) -- (-1,0.242) -- (1,0.242) -- (1,0);
+  \node at (0,-0.4) {$\mu=0,\ \sigma=1$};
+\end{tikzpicture}
+```
+
+```{julia}
+#| label: fig-normal
+#| fig-cap: "Distribución Normal con μ = 0, σ = 1"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = range(-4, 4, length = 200)
+plot(x, pdf.(Normal(0, 1), x), lw = 2, color = :steelblue,
+     title = "Distribución Normal (μ = 0, σ = 1)",
+     xlabel = "x", ylabel = "Densidad", legend = false)
+```
+
+### Exponencial
+
+Modela el tiempo entre eventos en un proceso de Poisson, con tasa $\lambda$.
+
+$$f(x) = \lambda e^{-\lambda x}, \quad x \geq 0$$
+
+```{julia}
+#| label: fig-exponencial
+#| fig-cap: "Distribución Exponencial con λ = 1"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = range(0, 5, length = 200)
+plot(x, pdf.(Exponential(1), x), lw = 2, color = :coral,
+     title = "Distribución Exponencial (λ = 1)",
+     xlabel = "x", ylabel = "Densidad", legend = false)
+```
+
+### Gamma
+
+Generaliza la distribución exponencial; modela tiempos de espera hasta el $k$-ésimo evento.
+
+$$f(x) = \frac{\lambda^k x^{k-1} e^{-\lambda x}}{\Gamma(k)}, \quad x > 0$$
+
+```{julia}
+#| label: fig-gamma
+#| fig-cap: "Distribución Gamma con forma = 2, tasa = 1"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = range(0, 10, length = 200)
+plot(x, pdf.(Gamma(2, 1), x), lw = 2, color = :steelblue,
+     title = "Distribución Gamma (forma = 2, tasa = 1)",
+     xlabel = "x", ylabel = "Densidad", legend = false)
+```
+
+### Beta
+
+Modela variables continuas en el intervalo $[0, 1]$, útil para modelar probabilidades.
+
+$$f(x) = \frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha, \beta)}, \quad 0 < x < 1$$
+
+```{julia}
+#| label: fig-beta
+#| fig-cap: "Distribución Beta con α = 2, β = 5"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Plots
+
+x = range(0, 1, length = 200)
+plot(x, pdf.(Beta(2, 5), x), lw = 2, color = :coral,
+     title = "Distribución Beta (α = 2, β = 5)",
+     xlabel = "x", ylabel = "Densidad", legend = false)
+```
+
+### Dirichlet
+
+Generaliza la distribución Beta a múltiples categorías; útil como distribución previa en modelos de temas.
+
+```{julia}
+#| label: fig-dirichlet
+#| fig-cap: "Muestras de una distribución Dirichlet(1, 1, 1)"
+#| fig-width: 8
+#| fig-height: 4
+
+using Distributions, Random, Statistics, Plots
+Random.seed!(42)
+
+muestras = rand(Dirichlet([1.0, 1.0, 1.0]), 1000)
+medias = vec(mean(muestras, dims = 2))
+
+bar(["A", "B", "C"], medias,
+    title = "Media de muestras Dirichlet(1, 1, 1)",
+    ylabel = "Proporción media", color = [:steelblue :coral :gray], legend = false)
+```
+
+::: {.content-visible when-profile="docente"}
+**Nota pedagógica**: La distribución Dirichlet es fundamental para entender LDA (Unidad III). Preguntar: ¿qué sucede con la distribución cuando los parámetros $\alpha$ son todos 1? ¿Y cuando son todos 10?
+:::
+
+## Comparación de distribuciones
+
+### Discretas vs. continuas
+
+| Característica | Discretas | Continuas |
+|---|---|---|
+| Valores posibles | Finitos o contables | Intervalos de números reales |
+| Función característica | Función de probabilidad $P(X = x)$ | Función de densidad $f(x)$ |
+| Probabilidad puntual | $P(X = x) > 0$ | $P(X = x) = 0$ |
+| Cálculo de probabilidad | Suma | Integral |
+
+### Ejemplo comparativo con código
+
+```{julia}
+#| label: fig-comparacion
+#| fig-cap: "Comparación visual: Binomial (discreta) vs Normal (continua)"
+#| fig-width: 10
+#| fig-height: 4
+
+using Distributions, Plots
+
+p1 = bar(0:20, pdf.(Binomial(20, 0.4), 0:20), color = :steelblue,
+         title = "Binomial (n=20, p=0.4)",
+         xlabel = "k", ylabel = "P(X = k)", legend = false)
+
+x_norm = range(-4, 4, length = 200)
+p2 = plot(x_norm, pdf.(Normal(0, 1), x_norm), lw = 2, color = :coral,
+          title = "Normal (μ=0, σ=1)",
+          xlabel = "x", ylabel = "f(x)", legend = false)
+
+plot(p1, p2, layout = (1, 2), size = (800, 400))
+```
+
+## Propiedades de las distribuciones
+
+### Media y varianza
+
+| Distribución | Media | Varianza |
+|---|---|---|
+| Bernoulli$(p)$ | $p$ | $p(1-p)$ |
+| Binomial$(n, p)$ | $np$ | $np(1-p)$ |
+| Poisson$(\lambda)$ | $\lambda$ | $\lambda$ |
+| Normal$(\mu, \sigma)$ | $\mu$ | $\sigma^2$ |
+| Exponencial$(\lambda)$ | $1/\lambda$ | $1/\lambda^2$ |
+| Gamma$(k, \lambda)$ | $k/\lambda$ | $k/\lambda^2$ |
+| Beta$(\alpha, \beta)$ | $\frac{\alpha}{\alpha+\beta}$ | $\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$ |
+
+### Ejemplo con código
+
+```{julia}
+#| label: media-varianza
+#| fig-cap: "Comparación de media y varianza empíricas vs. teóricas"
+
+using Distributions, Random, Statistics
+Random.seed!(42)
+
+# Binomial(10, 0.3)
+muestras = rand(Binomial(10, 0.3), 10000)
+println("Binomial(10, 0.3)")
+println("  Media empírica:    ", mean(muestras))
+println("  Media teórica:     ", 10 * 0.3)
+println("  Varianza empírica: ", var(muestras))
+println("  Varianza teórica:  ", 10 * 0.3 * 0.7, "\n")
+
+# Poisson(3)
+muestras = rand(Poisson(3), 10000)
+println("Poisson(3)")
+println("  Media empírica:    ", mean(muestras))
+println("  Media teórica:     ", 3)
+println("  Varianza empírica: ", var(muestras))
+println("  Varianza teórica:  ", 3)
+```
+
+## Resumen
+
+| Distribución | Tipo | Uso típico |
+|---|---|---|
+| Bernoulli | Discreta | Un ensayo con dos resultados |
+| Binomial | Discreta | Número de éxitos en $n$ ensayos |
+| Poisson | Discreta | Número de eventos en un intervalo |
+| Categórica | Discreta | Una variable con $k$ categorías |
+| Multinomial | Discreta | Conteo de $k$ categorías en $n$ ensayos |
+| Normal | Continua | Datos continuos con dispersión simétrica |
+| Exponencial | Continua | Tiempo entre eventos |
+| Gamma | Continua | Tiempo hasta $k$ eventos |
+| Beta | Continua | Probabilidades en $[0, 1]$ |
+| Dirichlet | Continua | Proporciones en un simplex |
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Genera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.
+2. Simula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?
+3. Genera 1000 muestras de una distribución Normal(10, 2) y calcula la proporción de valores dentro de $\mu \pm \sigma$, $\mu \pm 2\sigma$ y $\mu \pm 3\sigma$. Compara con la regla empírica (68%, 95%, 99.7%).
+4. Explica con tus palabras la diferencia entre una distribución discreta y una continua, y da un ejemplo de cada una.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Media teórica: $np = 20 \times 0.4 = 8$. Varianza teórica: $np(1-p) = 20 \times 0.4 \times 0.6 = 4.8$. Las estimaciones empíricas deben acercarse a estos valores con 500 muestras.
+
+2. La ley de los grandes números garantiza que la frecuencia relativa converge a la probabilidad teórica.
+
+3. La regla empírica establece que aproximadamente el 68% de los datos cae dentro de $\mu \pm \sigma$, el 95% dentro de $\mu \pm 2\sigma$ y el 99.7% dentro de $\mu \pm 3\sigma$. Las estimaciones empíricas deben acercarse a estos valores.
+
+4. Una distribución discreta toma valores finitos o contables (ejemplo: Binomial); una continua toma cualquier valor en un intervalo (ejemplo: Normal).
+
+**Nota pedagógica**: El ejercicio 3 es útil para que los estudiantes verifiquen empíricamente la regla empírica de la distribución normal. Enfatizar que la regla es una aproximación y que con muestras pequeñas puede haber desviaciones.
+:::

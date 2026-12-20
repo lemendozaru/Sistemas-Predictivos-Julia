@@ -1,0 +1,336 @@
+# Conceptos básicos del análisis predictivo
+
+## ¿Qué es un sistema predictivo?
+
+Un **sistema predictivo** es un conjunto de técnicas estadísticas y de aprendizaje automático que permiten estimar el valor de una variable desconocida a partir de datos históricos y variables observables.
+
+::: {.callout-note}
+## Intuición
+
+Piensa en un sistema predictivo como un "modelo mental" que aprendemos de los datos. Si observamos suficiente historial de comportamiento de un cliente, podemos estimar la probabilidad de que compre un producto. Si observamos suficiente historial de fallas de una máquina, podemos estimar cuándo fallará la próxima vez.
+:::
+
+## Variables aleatorias
+
+Una **variable aleatoria** es una función que asigna un valor numérico a cada resultado posible de un experimento aleatorio.
+
+### Variables aleatorias discretas
+
+Una variable aleatoria es **discreta** si toma un número finito o contable de valores. Ejemplos: número de clientes que visitan una tienda en un día, número de fallas de un servidor en un mes.
+
+### Variables aleatorias continuas
+
+Una variable aleatoria es **continua** si puede tomar cualquier valor dentro de un intervalo. Ejemplos: temperatura de un motor, tiempo de espera en una fila.
+
+```{julia}
+#| label: fig-variables
+#| fig-cap: "Ejemplo de variable discreta (izquierda) y continua (derecha)"
+#| fig-width: 10
+#| fig-height: 4
+
+using Random, Distributions, Plots
+Random.seed!(42)
+
+# Variable discreta: número de clientes por día (Poisson)
+discreta = rand(Poisson(10), 1000)
+
+# Variable continua: temperatura de un motor (Normal)
+continua = rand(Normal(80, 5), 1000)
+
+p1 = bar(0:maximum(discreta), [count(==(i), discreta) for i in 0:maximum(discreta)],
+         title = "Variable discreta\n(número de clientes)",
+         xlabel = "Clientes por día", ylabel = "Frecuencia",
+         color = :steelblue, legend = false)
+
+p2 = histogram(continua, bins = 20,
+               title = "Variable continua\n(temperatura del motor)",
+               xlabel = "Temperatura (°C)", ylabel = "Frecuencia",
+               color = :coral, legend = false)
+
+plot(p1, p2, layout = (1, 2), size = (800, 400))
+```
+
+::: {.content-visible when-profile="docente"}
+**Nota pedagógica**: Preguntar a los estudiantes: ¿qué diferencia hay entre la forma de la distribución discreta y la continua? ¿Por qué la discreta tiene barras separadas y la continua tiene barras contiguas?
+:::
+
+## Variables independientes y correlacionadas
+
+### Variables independientes
+
+Dos variables $X$ y $Y$ son **independientes** si el conocimiento de una no aporta información sobre la otra:
+
+$$P(X = x, Y = y) = P(X = x) \cdot P(Y = y)$$
+
+### Variables correlacionadas
+
+Dos variables están **correlacionadas** si existe una asociación estadística entre ellas. La correlación no implica causalidad.
+
+```{julia}
+#| label: fig-correlacion
+#| fig-cap: "Correlación positiva (izquierda) y correlación negativa (derecha)"
+#| fig-width: 10
+#| fig-height: 4
+
+using Random, Plots
+Random.seed!(42)
+
+# Correlación positiva
+x1 = randn(200) .* 10 .+ 50
+y1 = 0.8 .* x1 .+ randn(200) .* 5
+
+# Correlación negativa
+x2 = randn(200) .* 10 .+ 50
+y2 = -0.6 .* x2 .+ randn(200) .* 8
+
+r1 = round(cor(x1, y1), digits = 2)
+r2 = round(cor(x2, y2), digits = 2)
+
+p1 = scatter(x1, y1, title = "Correlación positiva (r = $r1)",
+             xlabel = "X", ylabel = "Y", color = :steelblue,
+             legend = false, markersize = 4)
+p2 = scatter(x2, y2, title = "Correlación negativa (r = $r2)",
+             xlabel = "X", ylabel = "Y", color = :coral,
+             legend = false, markersize = 4)
+
+plot(p1, p2, layout = (1, 2), size = (800, 400))
+```
+
+### Influencia causal y correlación
+
+La **correlación** indica que dos variables varían juntas. La **causalidad** indica que una variable produce un cambio en la otra. Un sistema predictivo puede explotar la correlación para predecir, pero no necesariamente implica que exista una relación causal.
+
+## Espacios muestrales y eventos
+
+El **espacio muestral** $\Omega$ es el conjunto de todos los resultados posibles de un experimento aleatorio. Un **evento** $A$ es un subconjunto del espacio muestral.
+
+### Relaciones entre eventos
+
+- **Unión** $A \cup B$: ocurre $A$ o $B$ (o ambos)
+- **Intersección** $A \cap B$: ocurren $A$ y $B$ simultáneamente
+- **Complemento** $A^c$: no ocurre $A$
+- **Eventos mutuamente excluyentes**: $A \cap B = \emptyset$
+
+## Medida de probabilidad
+
+Una **medida de probabilidad** $P$ asigna a cada evento $A$ un número entre 0 y 1, cumpliendo:
+
+1. $P(\Omega) = 1$
+2. $P(A) \geq 0$ para todo evento $A$
+3. Si $A$ y $B$ son mutuamente excluyentes, $P(A \cup B) = P(A) + P(B)$
+
+### Ejemplo con código
+
+```{julia}
+#| label: probabilidad-julia
+#| fig-cap: "Estimación empírica de probabilidad con 1000 lanzamientos"
+
+using Random, Plots
+Random.seed!(42)
+
+lanzamientos = rand(["cara", "cruz"], 1000)
+
+es_cara = [l == "cara" ? 1 : 0 for l in lanzamientos]
+frecuencia_acumulada = cumsum(es_cara) ./ collect(1:length(es_cara))
+
+plot(frecuencia_acumulada, label = "Frecuencia relativa",
+     xlabel = "Número de lanzamientos",
+     ylabel = "Frecuencia relativa de cara",
+     title = "Ley de los grandes números",
+     color = :steelblue, lw = 2)
+hline!([0.5], label = "Probabilidad teórica (0.5)",
+       color = :red, ls = :dash, lw = 2)
+```
+
+::: {.content-visible when-profile="docente"}
+**Nota pedagógica**: Este ejemplo ilustra la ley de los grandes números. Preguntar: ¿qué sucede con la frecuencia relativa después de 100 lanzamientos? ¿Y después de 1000? ¿Qué implica esto para un sistema predictivo que aprende de datos?
+:::
+
+## Distribuciones probabilísticas
+
+Las distribuciones probabilísticas describen cómo se distribuyen los valores de una variable aleatoria. A continuación se presentan las más utilizadas en sistemas predictivos.
+
+### Bernoulli
+
+Modela un experimento con dos resultados posibles (éxito/fracaso) con probabilidad $p$ de éxito.
+
+```{julia}
+#| label: bernoulli
+#| fig-cap: "Distribución Bernoulli con p = 0.3"
+
+using Plots
+
+bar(["0 (fracaso)", "1 (éxito)"], [0.7, 0.3],
+    title = "Distribución Bernoulli (p = 0.3)",
+    ylabel = "Probabilidad", color = [:gray :steelblue], legend = false)
+```
+
+### Binomial
+
+Modela el número de éxitos en $n$ ensayos independientes con probabilidad $p$ de éxito.
+
+```{julia}
+#| label: binomial
+#| fig-cap: "Distribución Binomial con n = 10, p = 0.3"
+
+using Distributions, Plots
+
+x = 0:10
+bar(x, pdf.(Binomial(10, 0.3), x),
+    title = "Distribución Binomial (n = 10, p = 0.3)",
+    xlabel = "Número de éxitos", ylabel = "Probabilidad",
+    color = :steelblue, legend = false)
+```
+
+### Poisson
+
+Modela el número de eventos que ocurren en un intervalo de tiempo o espacio, con tasa $\lambda$.
+
+```{julia}
+#| label: poisson
+#| fig-cap: "Distribución Poisson con λ = 3"
+
+using Distributions, Plots
+
+x = 0:15
+bar(x, pdf.(Poisson(3), x),
+    title = "Distribución Poisson (λ = 3)",
+    xlabel = "Número de eventos", ylabel = "Probabilidad",
+    color = :coral, legend = false)
+```
+
+### Normal
+
+La distribución normal es la base de gran parte de la inferencia estadística.
+
+```{.tikz}
+%%| filename: normal-curve
+%%| caption: Curva de densidad normal estándar
+\begin{tikzpicture}[scale=1.2, yscale=1.8]
+  \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.5) node[above] {$f(x)$};
+  \draw[thick,domain=-3.5:3.5,samples=100] plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+  \draw[dashed] (-1,0) -- (-1,0.242) -- (1,0.242) -- (1,0);
+  \node at (0,-0.4) {$\mu=0,\ \sigma=1$};
+\end{tikzpicture}
+```
+
+```{julia}
+#| label: normal
+#| fig-cap: "Distribución Normal con μ = 0, σ = 1"
+
+using Distributions, Plots
+
+x = range(-4, 4, length = 200)
+plot(x, pdf.(Normal(0, 1), x),
+     title = "Distribución Normal (μ = 0, σ = 1)",
+     xlabel = "x", ylabel = "Densidad",
+     color = :steelblue, lw = 2, legend = false)
+```
+
+### Exponencial
+
+Modela el tiempo entre eventos en un proceso de Poisson, con tasa $\lambda$.
+
+```{julia}
+#| label: exponencial
+#| fig-cap: "Distribución Exponencial con λ = 1"
+
+using Distributions, Plots
+
+x = range(0, 5, length = 200)
+plot(x, pdf.(Exponential(1), x),
+     title = "Distribución Exponencial (λ = 1)",
+     xlabel = "x", ylabel = "Densidad",
+     color = :coral, lw = 2, legend = false)
+```
+
+### Gamma
+
+Generaliza la distribución exponencial; modela tiempos de espera hasta el $k$-ésimo evento.
+
+```{julia}
+#| label: gamma
+#| fig-cap: "Distribución Gamma con forma = 2, tasa = 1"
+
+using Distributions, Plots
+
+x = range(0, 10, length = 200)
+plot(x, pdf.(Gamma(2, 1), x),
+     title = "Distribución Gamma (forma = 2, tasa = 1)",
+     xlabel = "x", ylabel = "Densidad",
+     color = :steelblue, lw = 2, legend = false)
+```
+
+### Beta
+
+Modela variables continuas en el intervalo $[0, 1]$, útil para modelar probabilidades.
+
+```{julia}
+#| label: beta
+#| fig-cap: "Distribución Beta con α = 2, β = 5"
+
+using Distributions, Plots
+
+x = range(0, 1, length = 200)
+plot(x, pdf.(Beta(2, 5), x),
+     title = "Distribución Beta (α = 2, β = 5)",
+     xlabel = "x", ylabel = "Densidad",
+     color = :coral, lw = 2, legend = false)
+```
+
+### Categórica y Multinomial
+
+La **categórica** modela una variable con $k$ categorías mutuamente excluyentes. La **multinomial** generaliza la binomial a $k$ categorías.
+
+```{julia}
+#| label: categorica
+#| fig-cap: "Distribución Categórica con probabilidades (0.2, 0.5, 0.3)"
+
+using Plots
+
+bar(["A", "B", "C"], [0.2, 0.5, 0.3],
+    title = "Distribución Categórica",
+    ylabel = "Probabilidad", color = [:steelblue :coral :gray], legend = false)
+```
+
+### Dirichlet
+
+Generaliza la distribución Beta a múltiples categorías; útil como distribución previa en modelos de temas.
+
+```{julia}
+#| label: dirichlet
+#| fig-cap: "Muestras de una distribución Dirichlet(1, 1, 1)"
+
+using Distributions, Random, Plots
+Random.seed!(42)
+
+muestras = rand(Dirichlet([1.0, 1.0, 1.0]), 1000)
+medias = vec(mean(muestras, dims = 2))
+
+bar(["A", "B", "C"], medias,
+    title = "Media de muestras Dirichlet(1, 1, 1)",
+    ylabel = "Proporción media", color = [:steelblue :coral :gray], legend = false)
+```
+
+::: {.content-visible when-profile="docente"}
+**Nota pedagógica**: La distribución Dirichlet es fundamental para entender LDA (Unidad III). Preguntar: ¿qué sucede con la distribución cuando los parámetros $\alpha$ son todos 1? ¿Y cuando son todos 10?
+:::
+
+## Ejercicios
+
+::: {.content-visible when-profile="estudiante"}
+1. Genera 500 muestras de una distribución Binomial(20, 0.4) y calcula su media y varianza empíricas. Compáralas con los valores teóricos.
+2. Simula 1000 lanzamientos de un dado de 6 caras y estima la probabilidad de cada cara. ¿Qué ley garantiza que las estimaciones se acerquen a 1/6?
+3. Explica con tus palabras la diferencia entre correlación y causalidad, y da un ejemplo de cada una.
+:::
+
+::: {.content-visible when-profile="docente"}
+**Soluciones:**
+
+1. Media teórica: $np = 20 \times 0.4 = 8$. Varianza teórica: $np(1-p) = 20 \times 0.4 \times 0.6 = 4.8$. Las estimaciones empíricas deben acercarse a estos valores con 500 muestras.
+
+2. La ley de los grandes números garantiza que la frecuencia relativa converge a la probabilidad teórica.
+
+3. La correlación indica asociación estadística; la causalidad indica que una variable produce un cambio en otra. Ejemplo de correlación sin causalidad: el consumo de helado y los ahogamientos (ambos aumentan en verano). Ejemplo de causalidad: fumar y cáncer de pulmón.
+:::

@@ -1,0 +1,98 @@
+# Configuración del entorno {#configuracion-entorno .unnumbered}
+
+Este capítulo describe cómo preparar tu equipo para ejecutar los ejemplos de código Julia del libro.
+
+::: {.callout-note}
+## Requisitos previos
+
+Esta guía asume que usas **ArchLinux** (o una distribución derivada). Si usas otro sistema operativo, los comandos de instalación cambian, pero la lógica es la misma: instalar Julia, Quarto y la extensión TikZ.
+:::
+
+## 1. Instalar Julia
+
+La forma recomendada es usar **`juliaup`**, que permite gestionar múltiples versiones de Julia y cambiar entre ellas fácilmente. Julia puede obtenerse desde su página de [Descargas](https://julialang.org/downloads/). En ese sitio se indica que para ArchLinux, `juliaup` puede instalarse ejecutando lo siguiente en la terminal:
+
+```bash
+curl -fsSL https://install.julialang.org | sh
+```
+
+Verifica la instalación:
+
+```bash
+julia --version
+```
+
+## 2. Instalar los paquetes de Julia necesarios
+
+Abre una consola de Julia (ejecuta `julia` en la terminal) y ejecuta:
+
+```julia
+using Pkg
+Pkg.add(["Distributions", "DataFrames", "Plots", "Turing", "HiddenMarkovModels"])
+```
+
+Estos paquetes son necesarios para los ejemplos del libro:
+- **`Distributions`**: distribuciones probabilísticas (Bernoulli, Binomial, Normal, etc.)
+- **`DataFrames`**: manipulación de datos
+- **`Plots`**: visualización
+- **`Turing`**: modelos probabilísticos (redes bayesianas)
+- **`HiddenMarkovModels`**: modelos ocultos de Markov
+
+## 3. Instalar Quarto CLI
+
+```bash
+sudo pacman -S quarto-cli
+```
+
+Verifica la instalación:
+
+```bash
+quarto check
+```
+
+## 4. Instalar la extensión TikZ
+
+En la raíz del proyecto del libro:
+
+```bash
+quarto add danmackinlay/quarto_tikz
+```
+
+Esto crea el directorio `_extensions/`. Asegúrate de incluirlo en el control de versiones.
+
+## 5. Configurar el motor de Julia en Quarto
+
+El motor `julia` de Quarto se habilita mediante `engines: ['julia']` en `_quarto.yml`. **No necesitas instalar `IJulia` ni configurar Jupyter**; Quarto instala automáticamente `QuartoNotebookRunner.jl` en su propio entorno privado la primera vez que renderizas[citation:7].
+
+## 6. Renderizar el libro
+
+```bash
+# Versión estudiante
+quarto render --profile estudiante
+
+# Versión docente
+quarto render --profile docente
+```
+
+Para vista previa en vivo (se recarga al guardar):
+
+```bash
+quarto preview --profile estudiante
+```
+
+## 7. Verificación final
+
+| Comando | Resultado esperado |
+|---|---|
+| `julia --version` | Muestra la versión de Julia |
+| `quarto check` | Todas las verificaciones en verde |
+| `quarto render --profile estudiante` | Genera `_book/` sin errores |
+
+## Problemas comunes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `Package Distributions not found` | No se instaló el paquete de Julia | `Pkg.add("Distributions")` |
+| Error de extensión TikZ | `quarto_tikz` no instalado | `quarto add danmackinlay/quarto_tikz` |
+| Capítulo no encontrado al renderizar | Falta un archivo listado en `_quarto.yml` | Crear el archivo placeholder correspondiente |
+| Motor `julia` no reconocido | `engines: ['julia']` no está en `_quarto.yml` | Agregar la línea al YAML |
